@@ -1,0 +1,94 @@
+{
+  "name": "build_menu_item_key",
+  "description": "A key for one item of a faction's build menu: it opens that structure's placement from the open build menu, and the editor shows it on the menu.",
+  "order": 2,
+  "profile": {
+    "AutoCastByDefault": [],
+    "Units": {
+      "buildmenu:Necron": {
+        "bdg_nec_production1_s1": {
+          "Key": "Ctrl+F7"
+        }
+      }
+    }
+  },
+  "arena": {
+    "playerFaction": "Necron",
+    "enemyFaction": "AdeptusMechanicus"
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 6
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:Necron",
+      "tab": "units",
+      "slot": "build:1",
+      "label": "the item's own key, the slot key struck through",
+      "contains": [
+        "boxes [Necron build menu only] [Slot 2 · every build menu overridden]"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "menu_item_editor"
+    },
+    {
+      "do": "editor",
+      "close": true
+    },
+    {
+      "do": "setResource",
+      "type": "Dominion",
+      "amount": 2000,
+      "tolerance": 50
+    },
+    {
+      "do": "select",
+      "unit": "nothing_selected",
+      "count": 0,
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "B"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "screenshot",
+      "name": "menu_open"
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F7"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "screenshot",
+      "name": "placing"
+    },
+    {
+      "do": "assert",
+      "label": "the item's key fired it from the menu",
+      "what": "log",
+      "since": "start",
+      "contains": "Key Ctrl+F7 -> bdg_nec_production1_s1 (build menu, Necron)",
+      "timeout": 5
+    },
+    {
+      "do": "assert",
+      "what": "log",
+      "since": "start",
+      "contains": "HUD badge Building_Slot_1: Ctrl+F7.",
+      "label": "the item's HUD badge shows its own key"
+    }
+  ]
+}

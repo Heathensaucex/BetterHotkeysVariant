@@ -1,0 +1,47 @@
+{
+  "name": "building_tiers",
+  "description": "A building upgraded in place is one entry in the editor: the Necrons' Tomb Citadel I-IV, the requisition point with the faction's listening post (Protocol Relay), the power node with its generator. Opening any form opens that entry.",
+  "order": 97,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "bdg_nec_hq_s3",
+      "tab": "units",
+      "label": "tier III opens the single Tomb Citadel entry",
+      "contains": [
+        "unit bdg_nec_hq_s1 (Tomb Citadel, role Headquarters)"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_nec_listeningpost_s2",
+      "tab": "units",
+      "label": "the Protocol Relay opens the Necrons' Requisition Point, with the relay's research",
+      "contains": [
+        "unit bdg_com_requisition_s1~Necron (Requisition Point",
+        "upg_nec_listeningpost",
+        "list names: "
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "requisition_point"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_nec_powergenerator_s1",
+      "tab": "units",
+      "label": "the power generator opens the Necrons' Power Node",
+      "contains": [
+        "unit bdg_nec_powernode_edge_s1 (Power Node"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

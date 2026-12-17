@@ -1,0 +1,43 @@
+{
+  "name": "editor_reopen",
+  "description": "Closing and opening the editor keeps where it was: tab, unit, selected slot.",
+  "order": 95,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "Order_Slot_6",
+      "tab": "units"
+    },
+    {
+      "do": "editor",
+      "reopen": true,
+      "label": "reopens on the same unit and slot",
+      "contains": [
+        "visible True",
+        "tab units, unit unit_nec_chronomancuniq_default",
+        "slot Order_Slot_6,"
+      ]
+    },
+    {
+      "do": "editor",
+      "tab": "global",
+      "unit": null
+    },
+    {
+      "do": "editor",
+      "reopen": true,
+      "label": "and on the Global tab when it was left there",
+      "contains": [
+        "tab global"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

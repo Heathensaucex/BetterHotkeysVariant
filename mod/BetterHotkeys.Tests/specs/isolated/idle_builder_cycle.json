@@ -1,0 +1,131 @@
+{
+  "name": "idle_builder_cycle",
+  "description": "The closest-idle-builder hotkey selects the repair-capable idle builder nearest the mouse pointer, then cycles to the next nearest; the construct-only Shootaboy is never picked.",
+  "order": 73,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": -90,
+        "y": -86
+      },
+      {
+        "unit": "unit_ork_mekboy_standard_default",
+        "slot": 1,
+        "x": -75,
+        "y": -86
+      },
+      {
+        "unit": "unit_ork_shootaboy_shoota_default",
+        "slot": 1,
+        "x": -65,
+        "y": -86
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "Backquote"
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Gretchin, Mekboy and Shootaboy spawned",
+      "what": "units",
+      "unit": "unit_ork_gretchin",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "waitUntil",
+      "label": "Mekboy spawned",
+      "what": "units",
+      "unit": "unit_ork_mekboy",
+      "min": 1,
+      "timeout": 10
+    },
+    {
+      "do": "waitUntil",
+      "label": "Shootaboy spawned",
+      "what": "units",
+      "unit": "unit_ork_shootaboy",
+      "min": 1,
+      "timeout": 10
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "cursor",
+      "label": "pointer on the Mekboy",
+      "world": [
+        -75,
+        -86
+      ],
+      "after": 0.3
+    },
+    {
+      "do": "press",
+      "keys": "Backquote",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "the repair-capable builder nearest the pointer (the Mekboy) is selected",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_ork_mekboy"
+      ],
+      "exclude": [
+        "unit_ork_gretchin",
+        "unit_ork_shootaboy"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the selected builder can repair",
+      "what": "repairers"
+    },
+    {
+      "do": "assert",
+      "label": "the mod ordered by distance from the cursor",
+      "what": "log",
+      "contains": "by distance from the cursor",
+      "since": "press"
+    },
+    {
+      "do": "press",
+      "keys": "Backquote",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "the next press picks the next nearest (the Gretchin)",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_ork_gretchin"
+      ],
+      "exclude": [
+        "unit_ork_mekboy",
+        "unit_ork_shootaboy"
+      ],
+      "main": "changed"
+    },
+    {
+      "do": "assert",
+      "label": "the selected builder can repair",
+      "what": "repairers"
+    }
+  ],
+  "spot": [
+    -78,
+    -86,
+    15
+  ]
+}

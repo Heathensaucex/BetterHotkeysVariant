@@ -1,0 +1,61 @@
+{
+  "name": "mouse_game_action",
+  "description": "A game action rebound to a mouse button works: Gameplay/SelectHq on Mouse4 selects the HQ.",
+  "order": 78,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 60,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "GameActionKeys": {
+      "Gameplay/SelectHq": "Mouse4"
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Ork units are in the arena",
+      "what": "units",
+      "unit": "unit_ork_gretchin",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Mouse4",
+      "after": 1
+    },
+    {
+      "do": "assert",
+      "label": "the game's SelectHQ action on Mouse4 selected an HQ building",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_"
+      ],
+      "exclude": [
+        "unit_ork_gretchin"
+      ],
+      "timeout": 5
+    }
+  ],
+  "spot": [
+    60,
+    44,
+    15
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "name": "autocast_late",
+  "description": "Turning Auto-cast at spawn ON mid-battle for Ork Mekboy Repair applies to unselected existing squads (periodic pass) without changing the player's selection; toggling it off by hand sticks.",
+  "order": 74,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_mekboy_standard_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      },
+      {
+        "unit": "unit_ork_mekboy_standard_default",
+        "slot": 1,
+        "x": -171,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Mekboy spawned",
+      "what": "units",
+      "unit": "unit_ork_mekboy",
+      "min": 2,
+      "timeout": 40
+    },
+    {
+      "do": "assert",
+      "label": "Repair auto-cast starts off",
+      "what": "autocast",
+      "ability": "repair",
+      "unit": "unit_ork_mekboy",
+      "timeout": 3,
+      "on": false
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_ork_mekboy_standard_default": {
+            "abi_ork_mekboy_repair": {
+              "AutoCastByDefault": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 2.5
+    },
+    {
+      "do": "assert",
+      "label": "auto-cast ON for the unselected Mekboy",
+      "what": "autocast",
+      "ability": "repair",
+      "unit": "unit_ork_mekboy",
+      "timeout": 5,
+      "on": true
+    },
+    {
+      "do": "assert",
+      "label": "the player's selection stayed empty",
+      "what": "selection",
+      "count": 0
+    },
+    {
+      "do": "assert",
+      "label": "mod logged the default application",
+      "what": "log",
+      "contains": "auto-cast on by default (abi_ork_mekboy_repair)"
+    },
+    {
+      "do": "select",
+      "unit": "unit_ork_mekboy",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_ork_mekboy_repair",
+      "modifiers": "Alt",
+      "after": 1
+    },
+    {
+      "do": "assert",
+      "label": "Alt + Repair key turns it off",
+      "what": "autocast",
+      "ability": "repair",
+      "timeout": 3,
+      "on": false
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "assert",
+      "label": "off by hand sticks (the default doesn't turn it back on)",
+      "what": "autocast",
+      "ability": "repair",
+      "timeout": 3,
+      "on": false
+    }
+  ],
+  "spot": [
+    -176,
+    12,
+    15
+  ]
+}

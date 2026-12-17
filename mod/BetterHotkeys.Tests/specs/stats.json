@@ -1,0 +1,163 @@
+{
+  "name": "stats",
+  "order": 97,
+  "description": "Stats in the editor's right panel: unit health, armor, cost; weapon DPM per target type and AP; veterancy, retreat; ability, upgrade and research effects in numbers.",
+  "spot": [
+    -176,
+    12,
+    30
+  ],
+  "arena": {
+    "IgnoreUpgradeResearch": true
+  },
+  "steps": [
+    {
+      "do": "stats",
+      "kind": "unit",
+      "id": "unit_adm_skivanguard_radium_default",
+      "contains": [
+        "Health: 110",
+        "Armor: 2",
+        "DPM ",
+        "AP ",
+        "Cost:",
+        "Veterancy",
+        "-1 armor on the target for 5 s (doesn't stack)",
+        "Cost: 100 requisition \u00b7 build time"
+      ],
+      "label": "unit unit_adm_skivanguard_radium_default"
+    },
+    {
+      "do": "stats",
+      "kind": "unit",
+      "id": "unit_spm_bladeguard_default",
+      "contains": [
+        "Health:",
+        "While retreating: -30% incoming damage",
+        "Veterancy"
+      ],
+      "label": "unit unit_spm_bladeguard_default"
+    },
+    {
+      "do": "stats",
+      "kind": "unit",
+      "id": "unit_spm_intercessor_boltrifle_default",
+      "contains": [
+        "DPM ",
+        "a grenade every 4.25 s",
+        "area damage 350"
+      ],
+      "label": "unit unit_spm_intercessor_boltrifle_default"
+    },
+    {
+      "do": "stats",
+      "kind": "unit",
+      "id": "unit_nec_chronomancuniq_default",
+      "contains": [
+        "Health: 2000",
+        "run 4.5"
+      ],
+      "label": "unit unit_nec_chronomancuniq_default"
+    },
+    {
+      "do": "stats",
+      "kind": "ability",
+      "id": "abi_nec_chronomancuniq_attach_buff",
+      "contains": [
+        "+0.1 invulnerability"
+      ],
+      "label": "ability abi_nec_chronomancuniq_attach_buff"
+    },
+    {
+      "do": "stats",
+      "kind": "ability",
+      "id": "abi_nec_chronomancuniq_boost_cp",
+      "contains": [],
+      "label": "ability abi_nec_chronomancuniq_boost_cp"
+    },
+    {
+      "do": "stats",
+      "kind": "ability",
+      "id": "abi_nec_chronomancuniq_timefreeze_single",
+      "contains": [
+        "Cooldown: 40"
+      ],
+      "label": "ability abi_nec_chronomancuniq_timefreeze_single"
+    },
+    {
+      "do": "stats",
+      "kind": "ability",
+      "id": "abi_spm_general_grenade_throw",
+      "contains": [],
+      "label": "ability abi_spm_general_grenade_throw"
+    },
+    {
+      "do": "stats",
+      "kind": "ability",
+      "id": "abi_spm_intercessorsgt_plasma_supercharge",
+      "contains": [],
+      "label": "ability abi_spm_intercessorsgt_plasma_supercharge"
+    },
+    {
+      "do": "stats",
+      "kind": "upgrade",
+      "id": "upg_nec_chronomancuniq_timefreeze_bubble",
+      "contains": [
+        "Cost: 20 dominion",
+        "time 20 s"
+      ],
+      "label": "upgrade upg_nec_chronomancuniq_timefreeze_bubble"
+    },
+    {
+      "do": "stats",
+      "kind": "upgrade",
+      "id": "upg_adm_skivanguard_plasmacaliv",
+      "contains": [],
+      "label": "upgrade upg_adm_skivanguard_plasmacaliv"
+    },
+    {
+      "do": "stats",
+      "kind": "research",
+      "id": "res_nec_hq_warrior_buff",
+      "contains": [
+        "+25% all damage",
+        "necron warrior",
+        "Time: 120"
+      ],
+      "label": "research res_nec_hq_warrior_buff"
+    },
+    {
+      "do": "stats",
+      "kind": "research",
+      "id": "res_nec_powermatrix_range",
+      "contains": [],
+      "label": "research res_nec_powermatrix_range"
+    },
+    {
+      "do": "stats",
+      "kind": "unit",
+      "id": "bdg_nec_hq_s1",
+      "contains": [
+        "Health:"
+      ],
+      "label": "unit bdg_nec_hq_s1"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_skivanguard_radium_default",
+      "tab": "units",
+      "label": "panel",
+      "contains": [
+        "Weapons (per squad"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "vanguard_stats"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

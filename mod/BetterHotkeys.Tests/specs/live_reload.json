@@ -1,0 +1,60 @@
+{
+  "name": "live_reload",
+  "description": "Live reload: profile.json is edited on disk while the game runs (a building key added); the mod reloads it and the new key works.",
+  "order": 99,
+  "spot": [
+    145,
+    105,
+    3
+  ],
+  "arena": {
+    "spawns": []
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "profileFile",
+      "set": {
+        "Buildings": {
+          "bdg_adm_hq": "Ctrl+F4"
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "the mod reloaded the file",
+      "what": "log",
+      "contains": "profile.json changed: reloaded",
+      "since": "start",
+      "timeout": 5
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F4",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the key from the file works",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_adm_hq"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "arena_default",
+  "description": "Default-batch anchor: the shared arena starts on Adeptus Mechanicus with the player's HQ. The first spec sets the batch faction, so keep this first; specs that need another player faction run alone.",
+  "order": 1,
+  "arena": {
+    "playerFaction": "AdeptusMechanicus",
+    "enemyFaction": "Necron"
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "select",
+      "unit": "bdg_adm_hq",
+      "count": 1,
+      "type": "Structure",
+      "anywhere": true
+    },
+    {
+      "do": "assert",
+      "label": "the default batch starts with the player's Mechanicus HQ",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_adm_hq"
+      ]
+    }
+  ]
+}

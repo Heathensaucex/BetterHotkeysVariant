@@ -1,0 +1,117 @@
+{
+  "name": "card_guard",
+  "description": "Guard: every unit card the game's HUD built in this mission matches the editor's card (drawn from data), slot by slot. Runs last, after every spec selected its units.",
+  "order": 99,
+  "spot": [
+    69,
+    44,
+    20
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": 60,
+        "y": 44
+      },
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 66,
+        "y": 44
+      },
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 72,
+        "y": 44
+      },
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 78,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "its units exist",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "select",
+      "unit": "unit_nec_chronomancuniq",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "select",
+      "unit": "bdg_adm_hq",
+      "count": 1,
+      "anywhere": true,
+      "type": "Structure"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "the Chronomancer's card (weapon slot) matches the editor's",
+      "what": "log",
+      "since": "start",
+      "contains": "Editor card matches the game's HUD for unit_nec_chronomancuniq_default"
+    },
+    {
+      "do": "assert",
+      "label": "no card, production or build menu in this mission differs from the editor's",
+      "what": "log",
+      "since": "start",
+      "contains": "differs from the game",
+      "absent": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "slot_keys",
+  "description": "Generic card layout: the Datasmith's Repair slot (Order_Slot_5) gets Ctrl+F9 for every unit. The new key fires it (Alt + it toggles auto-cast), the game's old key for the slot no longer does, and Shift + the new key still fires it (queued, not swallowed).",
+  "order": 60,
+  "spot": [
+    145,
+    105,
+    3
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 145,
+        "y": 105
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "GenericUnitLayout": {
+      "Order_Slot_5": "Ctrl+F9"
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith at the spot",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Alt+Ctrl+F9",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Alt + the new key toggles Repair's auto-cast",
+      "what": "autocast",
+      "ability": "repair",
+      "toggled": true,
+      "timeout": 3
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F9",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the new key fires Repair",
+      "what": "log",
+      "contains": "Key Ctrl+F9 -> abi_adm_datasmith_repair"
+    },
+    {
+      "do": "press",
+      "keys": "Escape",
+      "after": 0.5
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "press",
+      "keys": "Alt+{slot:Order_Slot_5}",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the game's old slot key no longer toggles it",
+      "what": "autocast",
+      "ability": "repair",
+      "unchanged": true,
+      "timeout": 1
+    },
+    {
+      "do": "press",
+      "keys": "Shift+Ctrl+F9",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Shift + the new key still fires Repair (queued)",
+      "what": "log",
+      "contains": "Key Ctrl+F9 -> abi_adm_datasmith_repair"
+    },
+    {
+      "do": "press",
+      "keys": "Escape",
+      "after": 0.5
+    },
+    {
+      "do": "assert",
+      "label": "the selection is untouched",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_adm_datasmith"
+      ]
+    }
+  ]
+}

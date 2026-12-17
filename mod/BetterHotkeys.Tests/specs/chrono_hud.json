@@ -1,0 +1,56 @@
+{
+  "name": "chrono_hud",
+  "description": "The Chronomancer's command card in the game's own HUD (editor closed), to compare with the editor's card.",
+  "order": 94,
+  "spot": [
+    -176,
+    12,
+    30
+  ],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Chronomancer exists",
+      "what": "units",
+      "unit": "unit_nec_chronomancuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_nec_chronomancuniq",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "screenshot",
+      "name": "chrono_hud"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

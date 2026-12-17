@@ -1,0 +1,75 @@
+{
+  "name": "wargear_click_plan",
+  "description": "Necron Warriors in the editor: wargear on one row, no empty 'Order Slot' buttons on the card; clicking an option plans it, clicking a planned item takes it out, and both show the upgrade in the right panel.",
+  "order": 96,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_nec_warrior_gaussflayer_default",
+      "tab": "units",
+      "label": "wargear on one row, no empty order slots",
+      "contains": [
+        "'Gauss Reapers'@0,0",
+        "'Undying Legions I'@1,0",
+        "'Undying Legions II'@2,0",
+        "plan []"
+      ],
+      "lacks": [
+        "'Order Slot"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_warrior_gaussflayer_default",
+      "tab": "units",
+      "click": "Option|opt:upg_nec_warrior_moremodels",
+      "label": "clicking Undying Legions I plans it and shows it",
+      "contains": [
+        "slot opt:upg_nec_warrior_moremodels",
+        "plan [upg_nec_warrior_moremodels]"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_warrior_gaussflayer_default",
+      "tab": "units",
+      "click": "Option|opt:upg_nec_warrior_gaussreaper",
+      "label": "clicking Gauss Reapers adds it after",
+      "contains": [
+        "plan [upg_nec_warrior_moremodels upg_nec_warrior_gaussreaper]"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "warriors_plan"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_warrior_gaussflayer_default",
+      "tab": "units",
+      "click": "Planned|plan:0",
+      "label": "clicking the first planned item takes it out and still shows it",
+      "contains": [
+        "slot opt:upg_nec_warrior_moremodels",
+        "plan [upg_nec_warrior_gaussreaper]"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_warrior_gaussflayer_default",
+      "tab": "units",
+      "click": "Planned|plan:0",
+      "label": "and the last one",
+      "contains": [
+        "plan []"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

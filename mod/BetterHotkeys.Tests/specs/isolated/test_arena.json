@@ -1,0 +1,23 @@
+﻿{
+  "name": "test_arena",
+  "description": "Isolated test arena for verifying targeted mod/UI changes without full-batch noise.",
+  "order": 99,
+  "spot": [-150, 20, 30],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      { "unit": "unit_nec_chronomancuniq_default", "slot": 1, "x": -150, "y": 20 }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    { "do": "waitUntil", "label": "Spawned unit exists", "what": "units", "unit": "unit_nec_chronomancuniq", "min": 1, "timeout": 30 },
+    { "do": "select", "unit": "unit_nec_chronomancuniq", "count": 1 },
+    { "do": "wait", "seconds": 1 },
+    { "do": "snapshot", "name": "before_check" },
+    { "do": "editor", "unit": "unit_nec_chronomancuniq_default", "tab": "units", "label": "Editor opens cleanly" },
+    { "do": "editor", "close": true }
+  ]
+}

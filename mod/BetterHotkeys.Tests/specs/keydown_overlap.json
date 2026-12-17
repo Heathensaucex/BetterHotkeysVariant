@@ -1,0 +1,186 @@
+{
+  "name": "keydown_overlap",
+  "description": "Command-card hotkeys fire on key DOWN (not key UP) and mod held-key releases are tracked per key: fast A+click issues Attack-Move without deselecting; pressing Retreat then switching selection before lifting F retreats the first squad and not the second; remapped Retreat overlapped with Halt still retreats.",
+  "order": 67,
+  "spot": [180, 105, 10],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 180,
+        "y": 105
+      },
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 180,
+        "y": 102
+      },
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 180,
+        "y": 108
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "2 Vanguards spawned",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "snapshot",
+      "name": "vanguard1"
+    },
+    {
+      "do": "cursor",
+      "world": [172, 105]
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "note",
+      "text": "1. Fast A+Click: keyDown A -> left-click (160, 105) -> keyUp A"
+    },
+    {
+      "do": "keyDown",
+      "keys": "{abi_attack_move}",
+      "frames": 2
+    },
+    {
+      "do": "cursor",
+      "world": [160, 105],
+      "click": true,
+      "focus": false
+    },
+    {
+      "do": "keyUp",
+      "keys": "{abi_attack_move}",
+      "frames": 2
+    },
+    {
+      "do": "assert",
+      "label": "fast A+click did not deselect the squad",
+      "what": "selectionIs",
+      "snapshot": "vanguard1"
+    },
+    {
+      "do": "waitUntil",
+      "label": "fast A+click moved the Vanguard out of the starting spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "equals": 1,
+      "timeout": 15
+    },
+    {
+      "do": "note",
+      "text": "2. Base-game Retreat overlap: keyDown F on Vanguard -> select Datasmith -> keyUp F"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.3
+    },
+    {
+      "do": "keyDown",
+      "keys": "{abi_com_retreat}",
+      "frames": 2
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "keyUp",
+      "keys": "{abi_com_retreat}",
+      "frames": 2
+    },
+    {
+      "do": "waitUntil",
+      "label": "Vanguard retreated despite switching selection before keyUp",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "equals": 0,
+      "timeout": 20
+    },
+    {
+      "do": "assert",
+      "label": "Datasmith did NOT retreat on the keyUp",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "equals": 1
+    },
+    {
+      "do": "note",
+      "text": "3. Mod-owned Retreat overlap: remap Retreat=X, keyDown X -> keyDown S -> keyUp X -> keyUp S"
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Abilities": {
+          "abi_com_retreat": { "Key": "X" }
+        }
+      }
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.4
+    },
+    {
+      "do": "keyDown",
+      "keys": "X",
+      "frames": 2
+    },
+    {
+      "do": "keyDown",
+      "keys": "S",
+      "frames": 2
+    },
+    {
+      "do": "keyUp",
+      "keys": "X",
+      "frames": 2
+    },
+    {
+      "do": "keyUp",
+      "keys": "S",
+      "frames": 2
+    },
+    {
+      "do": "waitUntil",
+      "label": "Datasmith retreated on remapped X even when overlapped with S",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "equals": 0,
+      "timeout": 20
+    }
+  ]
+}

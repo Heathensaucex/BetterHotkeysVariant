@@ -1,0 +1,118 @@
+{
+  "name": "wargear_menu_keys",
+  "description": "Wargear_Slot buttons follow the game's upgrade slots (Wraiths: 7 buttons, duplicates included), shared InGameCommands/Wargear keys do not block each other, and HUD badges show the engine's key.",
+  "order": 5,
+  "spot": [-176, 12, 30],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      { "unit": "unit_nec_chronomancuniq_default", "slot": 1, "x": -176, "y": 12 },
+      { "unit": "unit_nec_wraith_claws_default", "slot": 1, "x": -168, "y": 12 }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "GameActionKeys": {
+      "InGameCommands/Order_Slot_5": "H",
+      "InGameCommands/Order_Slot_6": "J",
+      "InGameCommands/Order_Slot_7": "K",
+      "InGameCommands/Order_Slot_8": "L",
+      "InGameCommands/Order_Slot_9": ";",
+      "InGameCommands/ToggleUpgradeMenu": "Y",
+      "InGameCommandsWargear/Wargear_Slot_0": "U",
+      "InGameCommandsWargear/Wargear_Slot_1": "I",
+      "InGameCommandsWargear/Wargear_Slot_2": "O",
+      "InGameCommandsWargear/Wargear_Slot_3": "P",
+      "InGameCommandsWargear/Wargear_Slot_4": "H",
+      "InGameCommandsWargear/Wargear_Slot_5": "K",
+      "InGameCommandsWargear/Wargear_Slot_6": "L",
+      "InGameCommandsWargear/Wargear_Slot_7": "N",
+      "InGameCommandsWargear/Wargear_Slot_8": "M",
+      "InGameCommandsWargear/Wargear_Slot_9": ","
+    }
+  },
+  "steps": [
+    { "do": "waitUntil", "label": "Chronomancer exists", "what": "units", "unit": "unit_nec_chronomancuniq", "min": 1, "timeout": 30 },
+    { "do": "waitUntil", "label": "Wraiths exist", "what": "units", "unit": "unit_nec_wraith", "min": 1, "timeout": 30 },
+    { "do": "select", "unit": "unit_nec_chronomancuniq", "count": 1 },
+    { "do": "wait", "seconds": 2 },
+    {
+      "do": "waitUntil",
+      "label": "Chronomancer card: weapon passive, ability badge J, shared wargear H/K/L not blocked",
+      "what": "card",
+      "timeout": 15,
+      "contains": [
+        "wargear Order_Slot_5 upg_nec_chronomancuniq_weapon_default chord H blocked False owned True passive True shown (hidden)",
+        "wargear Order_Slot_6 abi_nec_chronomancuniq_timefreeze_single chord J blocked False owned True passive False shown J",
+        "upgrade-menu Wargear_Slot_4 upg_nec_chronomancuniq_debuff_attack chord H blocked False owned True passive False shown H",
+        "upgrade-menu Wargear_Slot_5 upg_nec_chronomancuniq_attach_restorationbuff chord K blocked False owned True passive False shown K",
+        "upgrade-menu Wargear_Slot_6 upg_nec_chronomancuniq_invaderbonus chord L blocked False owned True passive False shown L"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "Chronomancer: no cross-map blocked wargear options",
+      "what": "card",
+      "lacks": [
+        "upgrade-menu Wargear_Slot_4 upg_nec_chronomancuniq_debuff_attack chord H blocked True",
+        "upgrade-menu Wargear_Slot_5 upg_nec_chronomancuniq_attach_restorationbuff chord K blocked True",
+        "upgrade-menu Wargear_Slot_6 upg_nec_chronomancuniq_invaderbonus chord L blocked True"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "label": "Chronomancer grid: the double slot and trait are 8 Wargear_Slot buttons",
+      "contains": [
+        "'Chronometron'@2,0 U, 'Autodivinator'@3,0 I, 'Photonic Transubjector'@2,1 O, 'Dimensional Sanctum'@3,1 P, 'Metalodermal Tesla Weave'@2,2 H, 'Reanimation Crypts'@4,0 K, 'Cynosure of Eradication'@4,1 L, 'Canoptek Vault Protocols'@4,2 N",
+        "slots shown 5 of 6"
+      ]
+    },
+    { "do": "editor", "close": true },
+    { "do": "select", "unit": "unit_nec_wraith", "count": 1 },
+    { "do": "wait", "seconds": 2 },
+    {
+      "do": "waitUntil",
+      "label": "Wraiths card: 7 Wargear_Slot buttons, H/K/L shared with Order Slot 5/7/8, no blocks, badges fixed",
+      "what": "card",
+      "timeout": 15,
+      "contains": [
+        "wargear Order_Slot_5 abi_nec_wraith_teleportjump chord H blocked False owned True passive False shown H",
+        "upgrade-menu Wargear_Slot_0 upg_nec_wraith_particlecaster chord U blocked False owned True passive False shown U",
+        "upgrade-menu Wargear_Slot_1 upg_nec_wraith_trsdimbeamer chord I blocked False owned True passive False shown I",
+        "upgrade-menu Wargear_Slot_2 upg_nec_wraith_particlecaster chord O blocked False owned True passive False shown O",
+        "upgrade-menu Wargear_Slot_3 upg_nec_wraith_trsdimbeamer chord P blocked False owned True passive False shown P",
+        "upgrade-menu Wargear_Slot_4 upg_nec_wraith_particlecaster chord H blocked False owned True passive False shown H",
+        "upgrade-menu Wargear_Slot_5 upg_nec_wraith_trsdimbeamer chord K blocked False owned True passive False shown K",
+        "upgrade-menu Wargear_Slot_6 upg_nec_wraith_moremodels chord L blocked False owned True passive False shown L"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "Wraiths: no cross-map blocked wargear options",
+      "what": "card",
+      "lacks": [
+        "upgrade-menu Wargear_Slot_4 upg_nec_wraith_particlecaster chord H blocked True",
+        "upgrade-menu Wargear_Slot_5 upg_nec_wraith_trsdimbeamer chord K blocked True",
+        "upgrade-menu Wargear_Slot_6 upg_nec_wraith_moremodels chord L blocked True"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_wraith_claws_default",
+      "tab": "units",
+      "label": "Wraiths grid: all 7 Wargear_Slot buttons, same upgrade repeated per game slot",
+      "contains": [
+        "'Particle Caster'@1,0 U, 'Transdimensional Beamer'@1,1 I, 'Particle Caster'@2,0 O, 'Transdimensional Beamer'@2,1 P, 'Particle Caster'@3,0 H, 'Transdimensional Beamer'@3,1 K, 'Undying Legions I'@4,0 L",
+        "slots shown 5 of 5"
+      ]
+    },
+    {
+      "do": "editor",
+      "click": "Option|opt:upg_nec_wraith_particlecaster@2",
+      "label": "the duplicate Particle Caster at Wargear_Slot_2 is selectable"
+    },
+    { "do": "editor", "close": true }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "name": "passive_and_unlockable_abilities",
+  "description": "A passive ability (Self-Repair Mechanisms) gets no key, in the editor and in the game's HUD. A wargear option's panel holds the upgrade's keys; a planned item holds the ability it unlocks: its key for this unit, its card slot's key, its cast mode and, when it can, auto-cast.",
+  "order": 98,
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 84,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "unit_adm_tchnoarchuniq_default": [
+        "upg_adm_tchnoarchuniq_selfrepair",
+        "upg_adm_tchnoarchuniq_electricity",
+        "upg_adm_tchnoarchuniq_overload"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 500,
+      "tolerance": 5
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 500,
+      "tolerance": 5
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1.5
+    },
+    {
+      "do": "wait",
+      "seconds": 20
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "screenshot",
+      "name": "tchno_hud"
+    },
+    {
+      "do": "assert",
+      "label": "the game puts Self-Repair Mechanisms in the 4th wargear slot",
+      "what": "log",
+      "since": "start",
+      "contains": "Order_Slot_8=abi_adm_tchnoarchuniq_selfrepair"
+    },
+    {
+      "do": "assert",
+      "label": "no card read while the HUD fills it ('-' placeholder)",
+      "what": "log",
+      "since": "start",
+      "contains": ", editor -",
+      "absent": true
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "opt:upg_adm_tchnoarchuniq_selfrepair",
+      "label": "the Self-Repair Mechanisms option: the upgrade's keys (it is bought like any other)",
+      "contains": [
+        "boxes [Self-Repair Mechanisms \u00b7 Technoarcheologist only] [Wargear menu \u00b7 every unit]",
+        "Cast mode@190 off"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "plan:0",
+      "label": "planned Self-Repair Mechanisms: a passive ability, no key, no cast rows",
+      "contains": [
+        "boxes [Self-Repair Mechanisms \u00b7 passive off] [Order_Slot_7 \u00b7 every unit off]",
+        "Cast mode@190 off",
+        "Auto-cast at spawn@256 off"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "opt:upg_adm_tchnoarchuniq_electricity",
+      "label": "the Voltagheist Shock option: the upgrade's keys, no ability rows",
+      "contains": [
+        "boxes [Voltagheist Shock \u00b7 Technoarcheologist only] [Wargear menu \u00b7 every unit]",
+        "Cast mode@190 off"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": null,
+      "label": "the planned passive ability shows no key on the card preview",
+      "contains": [
+        "planned keys - ",
+        "plan [upg_adm_tchnoarchuniq_selfrepair upg_adm_tchnoarchuniq_electricity upg_adm_tchnoarchuniq_overload]"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "passive_on_card"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "plan:1",
+      "label": "planned Voltagheist Shock: its key for this unit, its card slot's key, cast mode and auto-cast",
+      "contains": [
+        "boxes [Voltagheist Shock \u00b7 Technoarcheologist only] [Order_Slot_8 \u00b7 every unit]",
+        "Cast mode@190,",
+        "Auto-cast at spawn@256,",
+        "Ability multicast@322,"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "unlockable_ability"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "plan:2",
+      "label": "planned Overloaded Safeguards can't auto-cast: that row greyed",
+      "contains": [
+        "[Order_Slot_9 \u00b7 every unit]",
+        "Cast mode@190,",
+        "Auto-cast at spawn@256 off"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "name": "quickcast_selection",
+  "description": "Quick cast must not change the selection. The Datasmith's Repair (a targeted ability) is quick-cast with the mouse pointer on empty ground, on one of your other squads and over the HUD; each time the Datasmith must still be the only one selected. The mod logs the selection before the key, after its click and when the targeting mode closes. Then the same with the Technoarcheologist's Servo-skull ability (a hero ability that opens the game's unit-targeting mode, like the heroes' abilities in The Last Stand) and, after a quick cast that found no target, a real left click on the ground, as the player's next click.",
+  "order": 50,
+  "spot": [
+    140,
+    95,
+    15
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 140,
+        "y": 95
+      },
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 147,
+        "y": 95
+      },
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 133,
+        "y": 95
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "QuickCast": true
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith and a Vanguard squad at the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "snapshot",
+      "name": "ds"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        140,
+        85
+      ],
+      "label": "pointer on empty ground"
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_datasmith_repair",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "empty ground: the Datasmith is still selected",
+      "what": "selectionIs",
+      "snapshot": "ds"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "cursor",
+      "world": [
+        147,
+        95
+      ],
+      "label": "pointer on the Vanguard squad"
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_datasmith_repair",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "on another squad: the Datasmith is still selected",
+      "what": "selectionIs",
+      "snapshot": "ds"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "cursor",
+      "screen": [
+        0.5,
+        0.06
+      ],
+      "label": "pointer over the HUD"
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_datasmith_repair",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "over the HUD: the Datasmith is still selected",
+      "what": "selectionIs",
+      "snapshot": "ds"
+    },
+    {
+      "do": "waitUntil",
+      "label": "the Technoarcheologist",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 1,
+      "timeout": 10
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1
+    },
+    {
+      "do": "snapshot",
+      "name": "ta"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        133,
+        85
+      ],
+      "label": "pointer on empty ground"
+    },
+    {
+      "do": "pressAbility",
+      "after": 1.5,
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull"
+    },
+    {
+      "do": "assert",
+      "label": "hero ability, empty ground: the hero is still selected",
+      "what": "selectionIs",
+      "snapshot": "ta"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        140,
+        95
+      ],
+      "label": "pointer on the Datasmith",
+      "focus": false
+    },
+    {
+      "do": "pressAbility",
+      "after": 1.5,
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull"
+    },
+    {
+      "do": "assert",
+      "label": "hero ability, on your Datasmith: the hero is still selected",
+      "what": "selectionIs",
+      "snapshot": "ta"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1
+    },
+    {
+      "do": "cursor",
+      "world": [
+        133,
+        85
+      ],
+      "label": "pointer on empty ground",
+      "focus": false
+    },
+    {
+      "do": "pressAbility",
+      "after": 1.0,
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        128,
+        90
+      ],
+      "label": "then the player's own left click on the ground",
+      "focus": false,
+      "click": true,
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "after the player's next click on the ground: the hero is still selected",
+      "what": "selectionIs",
+      "snapshot": "ta"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "cursor",
+      "world": [
+        140,
+        85
+      ],
+      "label": "pointer on empty ground",
+      "focus": false
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_datasmith_repair",
+      "after": 1.0
+    },
+    {
+      "do": "cursor",
+      "world": [
+        136,
+        88
+      ],
+      "label": "then the player's own left click on the ground",
+      "focus": false,
+      "click": true,
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Repair, after the player's next click on the ground: the Datasmith is still selected",
+      "what": "selectionIs",
+      "snapshot": "ds"
+    },
+    {
+      "do": "assert",
+      "label": "the mod logged the selection around each quick cast",
+      "what": "log",
+      "contains": "Quick-cast: after the release",
+      "since": "start"
+    }
+  ]
+}

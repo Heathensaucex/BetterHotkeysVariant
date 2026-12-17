@@ -1,0 +1,49 @@
+[size=5][b]Better Hotkeys[/b][/size]
+
+[size=4][b]Support and online play[/b][/size]
+Better Hotkeys is an unofficial mod, not supported or endorsed by PLAION or KING Art. No public permission has been announced for using mods in multiplayer or ranked play, and the game's EULA and the developer's anti-cheat enforcement still apply. The developer has issued bans and removed leaderboard entries for cheating. The mod uses the game's normal command path, but the automation features can be treated as macros and any third-party tool as a cheat utility. Treat online and ranked use as unsupported and at your own risk. For any official use, get written permission from the publisher and developer. This is not legal advice.
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]In-game editor[/b] ([b]Ctrl+Shift+F10[/b], in battle or in the menus): pick a unit, see its command card with the game's own icons, click a button, press a key.[/*]
+[*][b]One layout for each unit[/b]: set the key of each command card slot once (grid style), then override it per unit.[/*]
+[*][b]Key conflict warnings[/b]: clashing keys show red on the card, with a list of what clashes.[/*]
+[*][b]Wargear menu keys[/b]: every Wargear_Slot button the game creates is listed, including repeated options (Canoptek Wraiths: 7). A key shared by a unit ability and a wargear option is allowed; the game uses separate action maps.[/*]
+[*][b]Mouse buttons[/b]: Mouse 1-5 (left, right, middle, back, forward) can be bound to any mod hotkey, chord or modifier. The game's own mouse bindings are read for conflicts and rebinding; Mouse 4/5 are the side buttons. A game hotkey already on a mouse button (for example Attack Move on Mouse 4) stays the game's, appears in the editor, and is not swallowed by the mod.[/*]
+[*][b]Auto-cast[/b]: [b]Alt + ability key[/b] toggles that ability's auto-cast on every selected squad; chosen abilities (reinforce by default) start with auto-cast on, on every owned squad (even one never selected); it is applied once, and turning it off by hand (Alt + key or right-click) sticks. Repair auto-cast now actually starts repairing a nearby damaged building and keeps repairing while enemies are in range; manual moves and attacks are respected.[/*]
+[*][b]Shift + hotkey queues[/b] the order.[/*]
+[*][b]Quick-cast[/b] (optional): cast at the cursor on key press. Default setting + per ability override.[/*]
+[*][b]Singlecast / Multicast[/b] (optional): one squad casts per press, or all at once. [/*]
+[*][b]Upgrade plans[/b]: plan a unit's wargear in the editor (e.g. 3× plasma caliver on Skitarii Vanguard), then one key buys it on all selected squads as far as resources allow. Building research can be planned too.[/*]
+[*][b]A key per stance[/b] (Aggressive, Defensive, Hold) instead of the game's toggle.[/*]
+[*][b]New hotkeys[/b]: select the closest idle builder (nearest the pointer first, then the next nearest; a builder is idle when not building or repairing. On Orks, Gretchin and Mekboy only, never construct-only Boyz), select all army, a key per building type, deploy the first reserve unit.[/*]
+[*][b]Control groups [/b](optional): let a unit be in several control groups.[/*]
+[*][b]Retreat input[/b]: the game's own retreat key is left to the game, so the mod does not swallow it. Retreat pathing remains the game's simulation.[/*]
+[*][b]Traditional Chinese UI[/b]: the editor's own texts in English or 繁體中文 (Auto follows the game). First pass; native speaker validation welcome.[/*]
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*][b]Install the BepInEx pack for Dawn of War IV[/b] (required): [url=https://www.nexusmods.com/warhammer40000dawnofwariv/mods/2]BepInEx Pack for Dawn of War 4[/url]. Unzip it into the game folder, the one that holds [b]DawnOfWar4.exe[/b] (Steam: right-click the game > Manage > Browse local files, then the [b]DawnOfWar4[/b] folder). [/*]
+[*][b]Linux / Steam Deck (Proton) only[/b]: set the game's Steam launch option to
+[code]WINEDLLOVERRIDES="winhttp=n,b" %command%[/code]
+[/*]
+[*]Start the game once, then quit. Check that [b]BepInEx/LogOutput.log[/b] contains [i]Chainloader startup complete[/i].[/*]
+[*][b]Install Better Hotkeys[/b]: unzip this mod into the same game folder. You should get [b]BepInEx/plugins/BetterHotkeys.dll[/b] and [b]LICENSE[/b] at the game folder root.[/*]
+[*]Start the game. The log shows [i]Loading [Better Hotkeys …][/i]. [/*]
+[*]Press [b]Ctrl+Shift+F10[/b] to open the editor.[/*]
+[/list]
+
+[size=4][b]Updating[/b][/size]
+Replace [b]BepInEx/plugins/BetterHotkeys.dll[/b] and restart the game. Your keys are kept.
+
+[size=4][b]Configuration[/b][/size]
+The editor saves everything to [b]BepInEx/config/BetterHotkeys/profile.json[/b]. You can also edit that file by hand: changes apply within a second, even mid-battle. Key conflicts are also written to [b]BepInEx/config/BetterHotkeys/conflicts.txt[/b].
+[b]BepInEx/config/dow4.betterhotkeys.cfg[/b]: the editor's key ([b]Editor.OpenKey[/b]), verbose logging, and [b]General.HotkeyEngine = false[/b] to give command-card hotkeys back to the game.
+
+[size=4][b]Uninstall[/b][/size]
+Delete [b]BepInEx/plugins/BetterHotkeys.dll[/b], the folder [b]BepInEx/config/BetterHotkeys/[/b], the file [b]BepInEx/config/dow4.betterhotkeys.cfg[/b], and the [b]LICENSE[/b] file if you extracted it.
+
+[size=4][b]Feedback[/b][/size]
+The mod had limited testing so any feedback is appreciated. Feel free to suggest features, UI changes or whatever.
+For bugs, please attach [b]BepInEx/LogOutput.log[/b] and [b]BepInEx/config/BetterHotkeys/profile.json [/b]if possible, or at least a screenshot and say which unit and key were involved.

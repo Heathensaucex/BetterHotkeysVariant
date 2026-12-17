@@ -1,0 +1,99 @@
+{
+  "name": "autocast_upgrade_ability",
+  "description": "Buying an upgrade that grants an auto-castable ability (Chronomancer's Chronometron) rebuilds the card once the ability attaches and turns AutoCastByDefault ON.",
+  "order": 69,
+  "spot": [
+    -176,
+    12,
+    20
+  ],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "resources": [
+      {
+        "slot": 1,
+        "type": "Dominion",
+        "amount": 100,
+        "adjust": "Set"
+      }
+    ],
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "unit_nec_chronomancuniq_default": [
+        "upg_nec_chronomancuniq_timefreeze_bubble"
+      ]
+    },
+    "Units": {
+      "unit_nec_chronomancuniq_default": {
+        "abi_nec_chronomancuniq_timefreeze_bubble": {
+          "AutoCastByDefault": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Chronomancer spawned",
+      "what": "units",
+      "unit": "unit_nec_chronomancuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_nec_chronomancuniq",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1
+    },
+    {
+      "do": "waitUntil",
+      "label": "Chronometron upgrade finished",
+      "what": "upgrades",
+      "upgrade": "upg_nec_chronomancuniq_timefreeze_bubble",
+      "state": "installed",
+      "total": 1,
+      "timeout": 25
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "assert",
+      "label": "auto-cast turned ON for the upgrade-granted ability",
+      "what": "log",
+      "contains": "auto-cast on by default (abi_nec_chronomancuniq_timefreeze_bubble)",
+      "since": "start"
+    },
+    {
+      "do": "assert",
+      "label": "Chronometron auto-cast is ON",
+      "what": "autocast",
+      "ability": "timefreeze_bubble",
+      "timeout": 3,
+      "on": true
+    }
+  ]
+}

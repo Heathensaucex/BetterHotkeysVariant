@@ -1,0 +1,101 @@
+{
+  "name": "editor_layout",
+  "order": 96,
+  "description": "Editor layout: full-screen window, the centre (card + wargear) scrolls as one, the unit's own data without its card text repeated, conflict markers in the unit list, Ability multicast labels, no unnamed unit.",
+  "spot": [
+    -176,
+    12,
+    30
+  ],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "GameActionKeys": {
+      "InGameStructureCommands/Structure_Slot_0": "Ctrl+F9",
+      "InGameStructureCommands/Structure_Slot_1": "Ctrl+F9"
+    }
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "label": "unit data without repeated text; tomb citadels marked with their conflict",
+      "contains": [
+        "unit unit_nec_chronomancuniq_default: text yes",
+        "bdg_nec_hq_s1!"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "1_chronomancer"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "Order_Slot_6",
+      "tab": "units",
+      "label": "ability inspector",
+      "contains": [
+        "ability abi_nec_chronomancuniq_timefreeze_single"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "2_ability_multicast"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_nec_hq_s3",
+      "tab": "units",
+      "label": "tomb citadel (any tier) is one entry",
+      "contains": [
+        "unit bdg_nec_hq_s1 (Tomb Citadel,"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "3_tomb_citadel"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_sm_intercessor_default",
+      "tab": "units",
+      "faction": "SpaceMarine",
+      "label": "space marine names",
+      "contains": [
+        "list names"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "4_space_marines"
+    },
+    {
+      "do": "editor",
+      "tab": "global",
+      "label": "global tab",
+      "contains": [
+        "list names"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "5_global"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

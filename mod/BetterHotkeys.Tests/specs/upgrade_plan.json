@@ -1,0 +1,234 @@
+{
+  "name": "upgrade_plan",
+  "description": "Two Skitarii Vanguard squads, plan 3x Plasma Caliver, exact resources and no income; the BuyUpgradePlan key buys exactly what the budget allows, one squad's plan before the next. Prerequisite: the Plasma Caliver slot option needs Noosphere network level 4 achieved (HasNoosphereNetworkLevelBeenAchieved, Level 4, on the Vanguard's slot option); the test spawns 8 finished Large Shield Generators (3 points each, range 40) in a chain south of the player HQ (3 points; level 4 needs 18 points) with the game's SpawnStructure command, and checks the level as a setup step before anything else.",
+  "spot": [
+    -176,
+    12,
+    25
+  ],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12,
+        "count": 2
+      }
+    ],
+    "income": [
+      {
+        "slot": 1,
+        "gather": false
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "unit_adm_skivanguard_radium_default": [
+        "upg_adm_skivanguard_plasmacaliv*3"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "two Vanguard squads at the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "spawnStructure",
+      "label": "Noosphere network for slot 1",
+      "structure": "bdg_adm_shieldlarge_s1",
+      "at": [
+        [
+          22,
+          195
+        ],
+        [
+          52,
+          195
+        ],
+        [
+          -8,
+          195
+        ],
+        [
+          22,
+          165
+        ],
+        [
+          52,
+          165
+        ],
+        [
+          -8,
+          165
+        ],
+        [
+          22,
+          135
+        ],
+        [
+          22,
+          105
+        ]
+      ],
+      "setup": true
+    },
+    {
+      "do": "waitUntil",
+      "label": "Noosphere level 4 achieved (arena prerequisite)",
+      "what": "noosphere",
+      "min": 4,
+      "timeout": 20,
+      "setup": true
+    },
+    {
+      "do": "assert",
+      "label": "income off",
+      "what": "income",
+      "gather": false
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2
+    },
+    {
+      "do": "dump",
+      "unit": "unit_adm_skivanguard",
+      "max": 2
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 100
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 90
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "exactly 90 requisition, no income",
+      "what": "resource",
+      "type": "Requisition",
+      "equals": 90,
+      "tolerance": 0.01
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the key leaves the selection alone",
+      "what": "selection",
+      "count": 2,
+      "include": [
+        "unit_adm_skivanguard"
+      ],
+      "exclude": [
+        "unit_adm_datasmith"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "plan rule: affordable entries, main squad first",
+      "what": "upgradePlan",
+      "unit": "unit_adm_skivanguard",
+      "upgrade": "upg_adm_skivanguard_plasmacaliv",
+      "plan": 3,
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "squad 1 got 3, squad 2 got 1 (4 x 20 req affordable)",
+      "what": "upgrades",
+      "upgrade": "upg_adm_skivanguard_plasmacaliv",
+      "perSquad": [
+        3,
+        1
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "mod stopped at the first unaffordable entry",
+      "what": "log",
+      "contains": "can't afford"
+    },
+    {
+      "do": "assert",
+      "label": "the game started all 4 requests",
+      "what": "log",
+      "contains": "4 of 4 requested upgrade(s) started",
+      "timeout": 4
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "second press with no money buys nothing",
+      "what": "upgradePlan",
+      "unit": "unit_adm_skivanguard",
+      "upgrade": "upg_adm_skivanguard_plasmacaliv",
+      "plan": 3
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 200
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "with money again: the rest of the plan",
+      "what": "upgradePlan",
+      "unit": "unit_adm_skivanguard",
+      "upgrade": "upg_adm_skivanguard_plasmacaliv",
+      "plan": 3,
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "both squads complete",
+      "what": "upgrades",
+      "upgrade": "upg_adm_skivanguard_plasmacaliv",
+      "perSquad": [
+        3,
+        3
+      ]
+    }
+  ],
+  "order": 30
+}

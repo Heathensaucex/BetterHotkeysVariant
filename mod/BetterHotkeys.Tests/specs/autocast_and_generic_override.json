@@ -1,0 +1,148 @@
+{
+  "name": "autocast_and_generic_override",
+  "description": "Auto-cast enabled mid-battle applies to already-seen squads; Alt+key toggles all selected squads even if never main-selected; a GenericUnitLayout key set in the profile prevails over a base-game global key (Tab).",
+  "order": 68,
+  "spot": [
+    180,
+    105,
+    10
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 180,
+        "y": 105
+      },
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 180,
+        "y": 100
+      },
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 180,
+        "y": 109
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "2 Vanguards spawned",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "note",
+      "text": "1. Turn AutoCastByDefault ON mid-battle for an already-seen squad"
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_adm_skivanguard_radium_default": {
+            "abi_adm_general_unit_reinforcement": {
+              "AutoCastByDefault": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "auto-cast turned ON for the already-seen squad",
+      "what": "autocast",
+      "ability": "reinforcement",
+      "timeout": 3,
+      "on": true
+    },
+    {
+      "do": "note",
+      "text": "2. Select both Vanguards (2nd never main-selected) and Alt+key toggles BOTH"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2
+    },
+    {
+      "do": "wait",
+      "seconds": 0.3
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_general_unit_reinforcement",
+      "modifiers": "Alt",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "Alt+key toggled auto-cast on both selected squads",
+      "what": "log",
+      "contains": "Auto-cast OFF: abi_adm_general_unit_reinforcement on 2 squad(s)."
+    },
+    {
+      "do": "note",
+      "text": "3. GenericUnitLayout key (Order_Slot_5 = Tab) prevails over base-game CycleMainSelection (Tab)"
+    },
+    {
+      "do": "profile",
+      "set": {
+        "GenericUnitLayout": {
+          "Order_Slot_5": "Tab"
+        }
+      }
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "press",
+      "keys": "Tab",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "GenericUnitLayout Tab fires Repair instead of being blocked",
+      "what": "log",
+      "contains": "Key Tab -> abi_adm_datasmith_repair"
+    },
+    {
+      "do": "assert",
+      "label": "base-game CycleMainSelection is shadowed while Datasmith is selected",
+      "what": "log",
+      "contains": "CycleMainSelection off while",
+      "since": "start"
+    }
+  ]
+}

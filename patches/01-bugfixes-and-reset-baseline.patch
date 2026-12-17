@@ -1,0 +1,281 @@
+﻿diff --git a/mod/BetterHotkeys/Buttons.cs b/mod/BetterHotkeys/Buttons.cs
+index 8b613d7..f44e907 100644
+--- a/mod/BetterHotkeys/Buttons.cs
++++ b/mod/BetterHotkeys/Buttons.cs
+@@ -176,6 +176,24 @@ public sealed class UpgradeMenuButton : IHudButton
+     public void Hotkey(bool down) => Vm.OnHotKeyPressed(down, false);
+ }
+ 
++/// <summary>A research option button on the HUD command card / research panel.</summary>
++public sealed class ResearchButton : IHudButton
++{
++    public readonly KingArt.UI.DataBindingItems.InGameHud.Research.ResearchItemViewModel Vm;
++    public ResearchButton(KingArt.UI.DataBindingItems.InGameHud.Research.ResearchItemViewModel vm) { Vm = vm; }
++    public IntPtr Ptr => Vm.Pointer;
++    public KingArt.UI.ViewModels.BaseInteractableViewModel View => Vm;
++    public bool Alive => Vm != null && !Vm.WasCollected && Vm._inputRegistered;
++    public int EntityId => Vm._entityId;
++    public string InputAction => Vm._inputAction;
++    public string Map => "InGameStructureCommands";
++    public string Kind => "research";
++    public AbstractAbilityData Ability => null;
++    public string OrderId => HudIds.Real(Vm.ResearchIdentifier) ?? HudIds.Real(Vm._researchIdentifier) ?? Engine.SlotName(InputAction);
++    public bool IsAutoExecuting => false;
++    public string Icon => Vm.HasIcon ? Vm.Icon : (Vm.HasImageIcon ? Vm.ImageIcon : null);
++    public void Hotkey(bool down) => Vm.OnHotKeyPressed(down, false);
++}
+ /// <summary>Auto-cast state per squad and ability, learned from every toggle command (mod or HUD click).</summary>
+ public static class AutoCastState
+ {
+diff --git a/mod/BetterHotkeys/Editor.cs b/mod/BetterHotkeys/Editor.cs
+index fb4646e..ef07528 100644
+--- a/mod/BetterHotkeys/Editor.cs
++++ b/mod/BetterHotkeys/Editor.cs
+@@ -23,7 +23,7 @@ public static class Editor
+     internal static ConfigEntry<string> OpenKey;
+ 
+     // Palette of the design mockups.
+-    private static readonly Color Bg = Hex("1A1D21", 0.97f), Panel = Hex("2C333B"), Panel2 = Hex("343C45"),
++    private static readonly Color Bg = Hex("14181D", 0.98f), Panel = Hex("222830"), Panel2 = Hex("2B323C"),
+         Gold = Hex("E0A43A"), GoldLight = Hex("F2C26B"), Text = Hex("E6E8EA"), Dim = Hex("9AA3AD"), Warn = Hex("F08A4B"), Bad = Hex("E5484D"),
+         GoldDark = Hex("2A2416"), HudGold = new(0.88f, 0.75f, 0.39f, 1f), Clear = new(0, 0, 0, 0);
+ 
+@@ -34,13 +34,15 @@ public static class Editor
+     private static List<string> _noSlot = new();
+     private static string _tab = "global";
+     private static string _unit;          // unit identifier shown
+-    private static string _slot;          // selected card slot
++    private static string _slot;
++    private static bool _editingResearchPlan;          // selected card slot
+     private const bool _scopeUnit = true; // settings are this unit's (an ability's key and settings per unit)
+     private static Action<Chord, bool> _capture; // (chord, isModifierOnly)
+     private static bool _captureModifier;
+     private static string _captureLabel;
+     private static string _testCaptured; // test-only: the last chord captured by TestCapture
+     private static int _captureStartedFrame;
++    private static int _captureClosedFrame;
+     private static readonly MouseKey[] AllMouseKeys = { MouseKey.Left, MouseKey.Right, MouseKey.Middle, MouseKey.Back, MouseKey.Forward };
+     private static readonly List<InputActionMap> _disabledMaps = new();
+ 
+@@ -249,6 +251,7 @@ public static class Editor
+ 
+     private static void StartCapture(string label, bool modifierOnly, Action<Chord, bool> done)
+     {
++        if (Time.frameCount == _captureClosedFrame) return;
+         _capture = done; _captureModifier = modifierOnly; _captureLabel = label;
+         _captureStartedFrame = Time.frameCount;
+         Refresh();
+@@ -278,11 +281,11 @@ public static class Editor
+         .Where(k => k != Key.None && k != Key.IMESelected).ToArray();
+     private static bool _refreshedInCapture;
+ 
+-    private static void CancelCapture() { _capture = null; Refresh(); }
++    private static void CancelCapture() { _capture = null; _captureClosedFrame = Time.frameCount; Refresh(); }
+ 
+     private static void ClearCapture()
+     {
+-        var c0 = _capture; _capture = null;
++        var c0 = _capture; _capture = null; _captureClosedFrame = Time.frameCount;
+         _refreshedInCapture = false;
+         try { c0?.Invoke(default, _captureModifier); }
+         catch (Exception e) { Plugin.L.LogError($"Editor capture: {e}"); }
+@@ -298,6 +301,7 @@ public static class Editor
+         if (Time.frameCount > _captureStartedFrame)
+             foreach (var mouse in AllMouseKeys)
+             {
++                if (mouse == MouseKey.Left || mouse == MouseKey.Right) continue;
+                 if (!InputKey.WasMousePressedThisFrame(mouse)) continue;
+                 var chord = _captureModifier ? new Chord(mouse)
+                     : new Chord(mouse, kb.ctrlKey.isPressed, kb.shiftKey.isPressed, kb.altKey.isPressed);
+@@ -319,7 +323,7 @@ public static class Editor
+ 
+     private static void FinishCapture(Chord chord)
+     {
+-        var c = _capture; _capture = null;
++        var c = _capture; _capture = null; _captureClosedFrame = Time.frameCount;
+         _refreshedInCapture = false;
+         try { c?.Invoke(chord, _captureModifier); }
+         catch (Exception e) { Plugin.L.LogError($"Editor capture: {e}"); }
+@@ -457,6 +461,7 @@ public static class Editor
+     }
+ 
+     private static readonly HashSet<string> _openFactions = new(StringComparer.OrdinalIgnoreCase);
++    private static bool _factionsSeeded;
+     // Scroll positions of the window's lists, kept across redraws (each click redraws the window).
+     private static readonly Dictionary<string, RectTransform> _scrollViews = new();
+     private static readonly Dictionary<string, float> _scrollY = new();
+@@ -517,7 +522,7 @@ public static class Editor
+         if (units.Count == 0) Label(left, "The game's unit data isn't loaded yet.", 16, Dim, TextAlignmentOptions.Left, 30);
+         else Label(left, "<color=#F2C26B>2 set</color>: keys you set on it  ┬╖  <color=#E5484D>! 2</color>: key conflicts", 12, Dim, TextAlignmentOptions.Left, 20);
+         var shown = UnitCatalog.Get(_unit);
+-        if (shown != null && _openFactions.Count == 0) _openFactions.Add(shown.Faction);
++        if (shown != null && !_factionsSeeded) { _factionsSeeded = true; _openFactions.Add(shown.Faction); }
+         foreach (var group in units.GroupBy(u => u.Faction))
+         {
+             var faction = group.Key;
+@@ -824,10 +829,10 @@ public static class Editor
+     private static RectTransform KeyBadge(Transform parent, string text, bool mine, float x, float y, float w, float h, bool bad = false)
+     {
+         var r = Box(parent, "Key", Color.white, HudSprite("SM_HUD_BOX_BACKGROUND"));
+-        if (r.GetComponent<Image>().sprite == null) r.GetComponent<Image>().color = new Color(0.08f, 0.08f, 0.08f, 0.95f);
++        if (r.GetComponent<Image>().sprite == null) r.GetComponent<Image>().color = new Color(0.07f, 0.08f, 0.10f, 0.96f);
+         r.GetComponent<Image>().raycastTarget = false;
+         if (w > 0) At(r, x, y, w, h);
+-        var frame = Box(r, "Outline", new Color(0.32f, 0.32f, 0.32f, 1), HudSprite("GenericUI_OutlineFrame"));
++        var frame = Box(r, "Outline", mine ? Gold : new Color(0.38f, 0.42f, 0.48f, 1), HudSprite("GenericUI_OutlineFrame"));
+         frame.GetComponent<Image>().raycastTarget = false;
+         if (bad) frame.GetComponent<Image>().color = Bad;
+         if (frame.GetComponent<Image>().sprite == null) frame.GetComponent<Image>().color = bad ? Bad : Clear;
+@@ -986,7 +991,7 @@ public static class Editor
+     }
+ 
+     private static void PanelBg(RectTransform area, float x, float y, float w, float h) =>
+-        HudBox(area, "PanelBg", "SM_HUD_INFO_ACTION_SKILLS_ATTACHED_STANCES_BACKGROUND", new Color(0.73f, 0.73f, 0.73f, 1), x, y, w, h);
++        HudBox(area, "PanelBg", "SM_HUD_INFO_ACTION_SKILLS_ATTACHED_STANCES_BACKGROUND", new Color(0.55f, 0.58f, 0.62f, 0.95f), x, y, w, h);
+ 
+     private static void Note(RectTransform area, string text, float x, float y, float w, float h = 40)
+     {
+@@ -1257,8 +1262,7 @@ public static class Editor
+         return places;
+     }
+ 
+-    private static string ChainName(List<CatalogUpgrade> place) =>
+-        place.Count == 1 ? place[0].Name : $"{place[0].Name} ΓåÆ {place[place.Count - 1].Name.Substring(UnitCatalog.StripTierNumeral(place[0].Name).Length).Trim()}";
++    private static string ChainName(List<CatalogUpgrade> place) => place.Count == 0 ? "" : UnitCatalog.StripTierNumeral(place[0].Name);
+ 
+     private static void BuildingPanels(RectTransform area, CatalogUnit unit, Profile p)
+     {
+@@ -1284,7 +1288,7 @@ public static class Editor
+                 if (chain)
+                 {
+                     HudSlot(area, "Upgrade", up.Icon, k, km, 1f, x, uy, 100, 100, () => { _slot = sel; Refresh(); }, ChainName(places[i]), null, sel);
+-                    NumberTag(area, $"{places[i].Count} tiers", x + 4, uy + 4);
++                    // tier badge hidden
+                     continue;
+                 }
+                 // A click plans it, or takes it out when planned; the right panel shows it.
+@@ -1330,12 +1334,15 @@ public static class Editor
+             var sel = "res:" + i;
+             var rid = r.Id;
+             HudSlot(area, "Research", r.Icon, k, km, at >= 0 ? 1f : 0.75f, x, ry, 100, 100,
+-                () => { _slot = sel; Edit(pp => { if (at >= 0) RemovePlanItem(pp, unit.Id, at); else AddToPlan(pp, unit.Id, rid); }); }, r.Name, sel);
++                () => { _slot = sel; if (_editingResearchPlan) Edit(pp => { if (at >= 0) RemovePlanItem(pp, unit.Id, at); else AddToPlan(pp, unit.Id, rid); }); else Refresh(); }, r.Name, sel);
+             if (at >= 0) NumberTag(area, $"#{at + 1}", x + 4, ry + 4);
+         }
+         y += 50 + 10 + 110 * rrows + 8;
+         PlanTabs(area, unit.Id, p, 0, y);
+         ClearPlanButton(area, unit.Id, p, W, y);
++        var planToggle = Button(area, _editingResearchPlan ? "Done planning" : "Edit plan",
++            () => { _editingResearchPlan = !_editingResearchPlan; Refresh(); }, 110, 26);
++        At(planToggle.GetComponent<RectTransform>(), W - 220 / S, y, 110 / S, 26 / S);
+         Note(area, $"Click a research to see it and plan it (#n = order) in the plan shown. Its key " +
+                    $"({BuyKeyText(p)}) starts the plan while the building is selected.", 0, y + 36, W, 60);
+     }
+@@ -1764,7 +1771,18 @@ public static class Editor
+     private static void ResetAction(PanelSpec m, Profile p, string path)
+     {
+         m.ResetText = "Reset to the game's key";
+-        if (p.GameActionKeys.ContainsKey(path)) m.Reset = () => Edit(pp => pp.GameActionKeys.Remove(path));
++        if (!string.IsNullOrEmpty(path) && p.GameActionKeys.TryGetValue(path, out var ov) && !string.IsNullOrWhiteSpace(ov))
++        {
++            var saved = p.GameActionKeys;
++            p.GameActionKeys = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
++            _actionChords.Remove(path);
++            var suspended = GameActions.Suspend();
++            Chord gameDef;
++            try { gameDef = ActionChord(p, path); }
++            finally { _actionChords.Remove(path); GameActions.Resume(suspended); p.GameActionKeys = saved; }
++            if (Chord.Parse(ov).ToProfileString() != gameDef.ToProfileString())
++                m.Reset = () => Edit(pp => pp.GameActionKeys.Remove(path));
++        }
+     }
+ 
+     /// <summary>A unit override's key (this unit only). Unset: the slot's key, dimmed.</summary>
+@@ -1954,7 +1972,23 @@ public static class Editor
+                 }
+                 else m.Right = new KeyBox { Title = $"Slot {i + 1} ┬╖ the game has no key" };
+                 m.ResetText = "Reset to the slot's key";
+-                if (own.Valid) m.Reset = () => Edit(pp => SetProdKey(pp, bid, uids, default));
++                var prodDef = i < 10 ? ActionChord(p, path) : default;
++                if (own.Valid && own.ToProfileString() != prodDef.ToProfileString()) m.Reset = () => Edit(pp => SetProdKey(pp, bid, uids, default));
++                else if (i < 10 && p.GameActionKeys.TryGetValue(path, out var pov) && !string.IsNullOrWhiteSpace(pov))
++                {
++                    var saved = p.GameActionKeys;
++                    p.GameActionKeys = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
++                    _actionChords.Remove(path);
++                    var suspended = GameActions.Suspend();
++                    Chord gameDef;
++                    try { gameDef = ActionChord(p, path); }
++                    finally { _actionChords.Remove(path); GameActions.Resume(suspended); p.GameActionKeys = saved; }
++                    if (Chord.Parse(pov).ToProfileString() != gameDef.ToProfileString())
++                    {
++                        m.ResetText = "Reset to the game's key";
++                        m.Reset = () => Edit(pp => pp.GameActionKeys.Remove(path));
++                    }
++                }
+                 break;
+             }
+             case "build":
+@@ -1979,7 +2013,8 @@ public static class Editor
+                     ResetAction(m, p, path);
+                 }
+                 else m.Right = new KeyBox { Title = $"Slot {i + 1} ┬╖ the game has no key" };
+-                if (own.Valid) { m.ResetText = "Reset to the slot's key"; m.Reset = () => Edit(pp => SetUnitKey(pp, menuId, sid, default)); }
++                var buildDef = i < 10 ? ActionChord(p, path) : default;
++                if (own.Valid && own.ToProfileString() != buildDef.ToProfileString()) { m.ResetText = "Reset to the slot's key"; m.Reset = () => Edit(pp => SetUnitKey(pp, menuId, sid, default)); }
+                 break;
+             }
+             case "res":
+@@ -2017,7 +2052,7 @@ public static class Editor
+                 if (tiers.Count > 1) up = place[0];
+                 var upName = tiers.Count > 1 ? ChainName(place) : up.Name;
+                 Head(col, up.Icon, upName, tiers.Count > 1
+-                    ? $"Upgrade ┬╖ {unit.Name} ┬╖ one after the other, in the same place: not planned"
++                    ? $"Upgrade - {unit.Name}"
+                     : $"{(unit.IsBuilding ? "Upgrade" : "Wargear")} ┬╖ {unit.Name}");
+                 // Click the icon to plan it, a planned one to take it out (the panel shows what it is and its keys).
+                 string where, path, label;
+@@ -2037,7 +2072,7 @@ public static class Editor
+                 var uid = unit.Id;
+                 m.Left = new KeyBox
+                 {
+-                    Title = $"{upName} ┬╖ {unit.Name} only", Shown = own.Valid ? $"<color=#F2C26B>{own.ToLabel()}</color>" : "<color=#6B737C>ΓÇö</color>",
++                    Title = $"{upName} - {unit.Name} only", Shown = own.Valid ? $"<color=#F2C26B>{own.ToLabel()}</color>" : "<color=#6B737C>ΓÇö</color>",
+                     Click = () => StartCapture($"Key for {upName} ({unit.Name} only)", false, (c, _) => Edit(pp => { foreach (var t in tiers) SetUnitKey(pp, uid, t, c); })),
+                 };
+                 if (path != null)
+@@ -2047,7 +2082,8 @@ public static class Editor
+                     ResetAction(m, p, path);
+                 }
+                 else m.Right = new KeyBox { Title = where };
+-                if (own.Valid) { m.ResetText = unit.IsBuilding ? "Reset to the place's key" : "Reset to the menu's key"; m.Reset = () => Edit(pp => { foreach (var t in tiers) SetUnitKey(pp, uid, t, default); }); }
++                var optDef = path != null ? ActionChord(p, path) : default;
++                if (own.Valid && own.ToProfileString() != optDef.ToProfileString()) { m.ResetText = unit.IsBuilding ? "Reset to the place's key" : "Reset to the menu's key"; m.Reset = () => Edit(pp => { foreach (var t in tiers) SetUnitKey(pp, uid, t, default); }); }
+                 break;
+             }
+             case "plan":
+diff --git a/mod/BetterHotkeys/Plugin.cs b/mod/BetterHotkeys/Plugin.cs
+index 30e8aa2..9698ab7 100644
+--- a/mod/BetterHotkeys/Plugin.cs
++++ b/mod/BetterHotkeys/Plugin.cs
+@@ -381,6 +381,20 @@ internal static class Patch_UpgradeMenuRegister
+     }
+ }
+ 
++/// <summary>Sees every research item when it registers its input action.</summary>
++[HarmonyPatch(typeof(KingArt.UI.DataBindingItems.InGameHud.Research.ResearchItemViewModel), nameof(KingArt.UI.DataBindingItems.InGameHud.Research.ResearchItemViewModel.RegisterInputAction))]
++internal static class Patch_ResearchRegister
++{
++    static void Postfix(KingArt.UI.DataBindingItems.InGameHud.Research.ResearchItemViewModel __instance)
++    {
++        try
++        {
++            if (string.IsNullOrEmpty(__instance._inputAction)) return;
++            GameState.Track(new ResearchButton(__instance));
++        }
++        catch (Exception e) { Plugin.L.LogError(e); }
++    }
++}
+ /// <summary>Sees every upgrade-granted ability shown on the command card (e.g. Repair).</summary>
+ [HarmonyPatch]
+ internal static class Patch_AbilityUpgradeInitialize

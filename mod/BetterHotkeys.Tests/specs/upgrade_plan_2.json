@@ -1,0 +1,118 @@
+{
+  "name": "upgrade_plan_2",
+  "order": 13,
+  "description": "Plan 2 has its own key: on the Chronomancer it buys plan 2's wargear (Chronometron), not plan 1's (Autodivinator), and plan 1's key still runs plan 1.",
+  "spot": [
+    -176,
+    12,
+    25
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "Ctrl+F8",
+    "BuyUpgradePlan2": "Ctrl+F9",
+    "UpgradePlans": {
+      "unit_nec_chronomancuniq_default": [
+        "upg_nec_chronomancuniq_boost_cp"
+      ]
+    },
+    "UpgradePlans2": {
+      "unit_nec_chronomancuniq_default": [
+        "upg_nec_chronomancuniq_timefreeze_bubble"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "the Chronomancer",
+      "what": "units",
+      "unit": "unit_nec_chronomancuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_nec_chronomancuniq",
+      "count": 1
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 2000
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 2000
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F9",
+      "after": 2
+    },
+    {
+      "do": "assert",
+      "label": "plan 2's key ran plan 2",
+      "what": "log",
+      "contains": "Upgrade plan 2: buying"
+    },
+    {
+      "do": "assert",
+      "label": "plan 2's upgrade bought",
+      "what": "upgrades",
+      "upgrade": "upg_nec_chronomancuniq_timefreeze_bubble",
+      "perSquad": [
+        1
+      ],
+      "timeout": 5
+    },
+    {
+      "do": "assert",
+      "label": "plan 1's upgrade not bought",
+      "what": "upgrades",
+      "upgrade": "upg_nec_chronomancuniq_boost_cp",
+      "perSquad": [
+        0
+      ]
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 2
+    },
+    {
+      "do": "assert",
+      "label": "plan 1's key runs plan 1",
+      "what": "log",
+      "contains": "Upgrade plan 1: buying"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units"
+    },
+    {
+      "do": "screenshot",
+      "name": "plan_tabs"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "inspector_layout",
+  "description": "The right panel of a wargear option: the game-style tooltip right under the title, no plan buttons, the wargear menu key and the ability's key side by side.",
+  "order": 96,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_adm_skimarshaluniq_default",
+      "tab": "units",
+      "slot": "opt:upg_adm_skimarshaluniq_aurabuff",
+      "label": "Cantic Thrallnet's panel",
+      "contains": [
+        "slot opt:upg_adm_skimarshaluniq_aurabuff",
+        "upgrade upg_adm_skimarshaluniq_aurabuff: text yes"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "thrallnet_panel"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "slot": "Order_Slot_6"
+    },
+    {
+      "do": "screenshot",
+      "name": "card_ability_panel"
+    },
+    {
+      "do": "editor",
+      "capture": "start",
+      "label": "the key capture is a popup over the editor",
+      "contains": [
+        "capture Test key capture"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "capture_popup"
+    },
+    {
+      "do": "editor",
+      "capture": "cancel",
+      "label": "Cancel closes it",
+      "contains": [
+        "capture none"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

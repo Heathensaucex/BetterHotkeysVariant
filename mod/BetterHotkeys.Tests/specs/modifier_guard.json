@@ -1,0 +1,67 @@
+{
+  "name": "modifier_guard",
+  "description": "The game's keys ignore modifiers: its Tab (cycle the main selected unit) would also fire on a mod chord Ctrl+Tab. While Ctrl is held, the mod switches the game's Tab off, so Ctrl+Tab only does the mod's action; Tab alone still cycles.",
+  "order": 40,
+  "profile": {
+    "AutoCastByDefault": [],
+    "StanceAggressive": "Ctrl+Tab"
+  },
+  "steps": [
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2,
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "Tab",
+      "after": 1
+    },
+    {
+      "do": "assert",
+      "label": "control: Tab alone cycles the main unit",
+      "what": "selection",
+      "count": 2,
+      "main": "changed"
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+Tab",
+      "after": 1
+    },
+    {
+      "do": "assert",
+      "label": "Ctrl+Tab doesn't fire the game's Tab",
+      "what": "selection",
+      "count": 2,
+      "main": "same"
+    },
+    {
+      "do": "assert",
+      "label": "the mod's chord still works (aggressive stance)",
+      "what": "stance",
+      "equals": "Aggressive",
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "the guard switched the game's Tab off",
+      "what": "log",
+      "since": "start",
+      "contains": "Modifier guard: the game's Gameplay/CycleMainSelection off while Ctrl is held"
+    },
+    {
+      "do": "press",
+      "keys": "Tab",
+      "after": 1
+    },
+    {
+      "do": "assert",
+      "label": "Tab works again once Ctrl is released",
+      "what": "selection",
+      "count": 2,
+      "main": "changed"
+    }
+  ]
+}

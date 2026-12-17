@@ -1,0 +1,104 @@
+{
+  "name": "ability_unit_overrides",
+  "description": "Per-ability override: Repair on Ctrl+F11 for every unit. Then a per-unit override for the Datasmith (Ctrl+F12) wins over it: Ctrl+F12 works, Ctrl+F11 no longer does.",
+  "order": 61,
+  "spot": [
+    159,
+    105,
+    3
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 159,
+        "y": 105
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "Abilities": {
+      "abi_adm_datasmith_repair": {
+        "Key": "Ctrl+F11"
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith at the spot",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Alt+Ctrl+F11",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "ability override: Alt + Ctrl+F11 toggles Repair",
+      "what": "autocast",
+      "ability": "repair",
+      "toggled": true,
+      "timeout": 3
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_adm_datasmith_standard_default": {
+            "abi_adm_datasmith_repair": {
+              "Key": "Ctrl+F12"
+            }
+          }
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Alt+Ctrl+F12",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "unit override: Alt + Ctrl+F12 toggles Repair",
+      "what": "autocast",
+      "ability": "repair",
+      "toggled": true,
+      "timeout": 3
+    },
+    {
+      "do": "press",
+      "keys": "Alt+Ctrl+F11",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the ability override's key lost to the unit's",
+      "what": "autocast",
+      "ability": "repair",
+      "unchanged": true,
+      "timeout": 1
+    }
+  ]
+}

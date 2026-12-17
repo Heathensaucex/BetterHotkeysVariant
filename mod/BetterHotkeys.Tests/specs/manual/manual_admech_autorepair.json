@@ -1,0 +1,184 @@
+{
+  "name": "manual_admech_autorepair",
+  "description": "Manual Adeptus Mechanicus arena away from the main bases: a new AdMech HQ with a Cybernetica Datasmith in repair range and two Necron Warrior squads (20 models) on hold position in range of the HQ, out of range of the Datasmith.",
+  "order": 1,
+  "timeoutSeconds": 120,
+  "spot": [
+    2,
+    44,
+    120
+  ],
+  "arena": {
+    "playerFaction": "AdeptusMechanicus",
+    "enemyFaction": "Necron",
+    "aiOff": true,
+    "fogOff": true,
+    "removePlayerArmy": false,
+    "removeEnemyArmy": false,
+    "resources": [
+      {
+        "slot": 1,
+        "type": "Requisition",
+        "amount": 2000,
+        "adjust": "Set"
+      },
+      {
+        "slot": 1,
+        "type": "Power",
+        "amount": 2000,
+        "adjust": "Set"
+      }
+    ],
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 2,
+        "y": 20,
+        "count": 1
+      },
+      {
+        "unit": "unit_nec_warrior_gaussflayer_default",
+        "slot": 2,
+        "x": -1,
+        "y": -30,
+        "count": 2,
+        "spacing": 6,
+        "stance": 2,
+        "unaware": true
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [
+      "_reinforcement"
+    ],
+    "SelectIdleBuilders": "Backquote",
+    "Units": {
+      "unit_adm_datasmith_standard_default": {
+        "abi_adm_datasmith_repair": {
+          "AutoCastByDefault": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "spawnStructure",
+      "label": "remote AdMech HQ",
+      "structure": "bdg_adm_hq_s1",
+      "slot": 1,
+      "at": [
+        [
+          2,
+          44
+        ]
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "AdMech HQ positions",
+      "what": "positions",
+      "unit": "bdg_adm_hq",
+      "min": 2
+    },
+    {
+      "do": "assert",
+      "label": "Datasmith positions",
+      "what": "positions",
+      "unit": "unit_adm_datasmith",
+      "min": 1
+    },
+    {
+      "do": "assert",
+      "label": "Necron Warrior squads",
+      "what": "positions",
+      "unit": "unit_nec_warrior",
+      "min": 3
+    },
+    {
+      "do": "setHealth",
+      "label": "damage the remote HQ",
+      "unit": "bdg_adm_hq",
+      "percent": 50
+    },
+    {
+      "do": "assert",
+      "label": "Datasmith Repair auto-cast is on at spawn",
+      "what": "autocast",
+      "ability": "repair",
+      "unit": "unit_adm_datasmith",
+      "timeout": 5,
+      "on": true
+    },
+    {
+      "do": "stats",
+      "label": "Datasmith repair data",
+      "kind": "ability",
+      "id": "abi_adm_datasmith_repair"
+    },
+    {
+      "do": "cursor",
+      "label": "focus the camera on the remote test area",
+      "world": [
+        2,
+        44
+      ],
+      "after": 0.5
+    },
+    {
+      "do": "assert",
+      "label": "remote HQ health before the fight",
+      "what": "health",
+      "unit": "bdg_adm_hq",
+      "type": "Structure",
+      "min": 0
+    },
+    {
+      "do": "assert",
+      "label": "Datasmith health before the fight",
+      "what": "health",
+      "unit": "unit_adm_datasmith",
+      "type": "Unit",
+      "min": 0
+    },
+    {
+      "do": "wait",
+      "seconds": 4
+    },
+    {
+      "do": "assert",
+      "label": "auto-repair driver triggered for the Datasmith",
+      "what": "log",
+      "contains": "Auto-repair: unit_adm_datasmith",
+      "since": "start",
+      "timeout": 8
+    },
+    {
+      "do": "assert",
+      "label": "remote HQ health after 4 seconds",
+      "what": "health",
+      "unit": "bdg_adm_hq",
+      "type": "Structure",
+      "min": 0
+    },
+    {
+      "do": "assert",
+      "label": "Datasmith health after 4 seconds",
+      "what": "health",
+      "unit": "unit_adm_datasmith",
+      "type": "Unit",
+      "min": 0.99
+    },
+    {
+      "do": "screenshot",
+      "label": "remote auto-repair arena",
+      "name": "admech_autorepair_remote"
+    }
+  ]
+}

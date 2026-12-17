@@ -1,0 +1,54 @@
+{
+  "name": "plan_slot_conflict",
+  "description": "Two planned upgrades that only one slot offers (the Chronomancer's Cynosure of Eradication and Reanimation Crypts): the second has no slot. The editor shows it after the slots, framed red, says why, and offers Replace on an option whose slot the plan holds.",
+  "order": 96,
+  "profile": {
+    "AutoCastByDefault": [],
+    "UpgradePlans": {
+      "unit_nec_chronomancuniq_default": [
+        "upg_nec_chronomancuniq_invaderbonus",
+        "upg_nec_chronomancuniq_attach_restorationbuff",
+        "upg_nec_chronomancuniq_gateway"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "label": "the slotless item is listed",
+      "contains": [
+        "no slot: upg_nec_chronomancuniq_attach_restorationbuff |"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "plan:1",
+      "tab": "units",
+      "label": "its inspector",
+      "contains": [
+        "no slot: upg_nec_chronomancuniq_attach_restorationbuff"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "slotless_item"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "opt:upg_nec_chronomancuniq_spawn_canoptek",
+      "tab": "units"
+    },
+    {
+      "do": "screenshot",
+      "name": "replace_offer"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

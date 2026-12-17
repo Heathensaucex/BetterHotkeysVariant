@@ -1,0 +1,23 @@
+{
+  "name": "hud_badges",
+  "description": "The HUD's key badges show the mod's key where it isn't the game's: a building's own production keys (one with a modifier, written as the game writes chords).",
+  "order": 3,
+  "profile": {
+    "AutoCastByDefault": [],
+    "Units": {
+      "bdg_adm_hq_s1": {
+        "unit_adm_skimarshaluniq_default": { "Key": "C" },
+        "unit_adm_datasmith_standard_default": { "Key": "Ctrl+F9" }
+      }
+    }
+  },
+  "steps": [
+    { "do": "wait", "seconds": 3 },
+    { "do": "select", "unit": "bdg_adm_hq", "count": 1, "anywhere": true, "type": "Structure" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "screenshot", "name": "hq_badges" },
+    { "do": "assert", "what": "log", "since": "start", "contains": "HUD badge Structure_Slot_0: C.", "label": "the first production slot shows its own key C" },
+    { "do": "assert", "what": "log", "since": "start", "contains": "HUD badge Structure_Slot_1: Ctrl+F9.", "label": "the second shows Ctrl+F9" },
+    { "do": "assert", "what": "log", "since": "start", "contains": "Badge write:", "absent": true, "label": "every badge written" }
+  ]
+}

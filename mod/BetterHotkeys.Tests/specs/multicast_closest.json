@@ -1,0 +1,81 @@
+{
+  "name": "multicast_closest",
+  "description": "Ability multicast, Closest unit: two Technoarcheologists 10 m apart, the skull aimed near one of them is cast by that one, both stay selected.",
+  "order": 63,
+  "spot": [
+    154,
+    108,
+    5
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 150,
+        "y": 108
+      },
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 158,
+        "y": 108
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "QuickCast": true,
+    "SingleCastRepeatSeconds": 0,
+    "Abilities": {
+      "abi_adm_tchnoarchuniq_infoslaveskull": {
+        "SeveralUnits": "Closest"
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "two Technoarcheologists",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 2
+    },
+    {
+      "do": "snapshot",
+      "name": "both"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        157,
+        102
+      ]
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the closest one casts",
+      "what": "log",
+      "contains": "at 6.1 m of the target"
+    },
+    {
+      "do": "assert",
+      "label": "both stay selected",
+      "what": "selectionIs",
+      "snapshot": "both"
+    }
+  ]
+}

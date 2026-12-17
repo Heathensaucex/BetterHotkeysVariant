@@ -1,0 +1,42 @@
+{
+  "name": "locale_zh_hant",
+  "description": "With UiLanguage 繁體中文 the editor's own labels are shown in Traditional Chinese (the game's own names still follow the game).",
+  "order": 75,
+  "profile": {
+    "UiLanguage": "繁體中文",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "tab": "global",
+      "label": "editor in Traditional Chinese"
+    },
+    {
+      "do": "assert",
+      "label": "editor chrome is translated",
+      "what": "uiText",
+      "contains": [
+        "全域",
+        "單位與建築",
+        "關閉 (Esc)",
+        "模組快捷鍵",
+        "編輯器語言"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the old English chrome is gone",
+      "what": "uiText",
+      "lacks": [
+        "Units & buildings",
+        "Open this editor"
+      ]
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

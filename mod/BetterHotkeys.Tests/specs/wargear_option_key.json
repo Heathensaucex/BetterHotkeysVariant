@@ -1,0 +1,117 @@
+{
+  "name": "wargear_option_key",
+  "description": "A wargear option's panel holds the upgrade's keys (this unit only; the wargear menu's key on every unit). A key set for this unit buys it from the open wargear menu. A planned item on the card holds the learned ability's keys, with the generic key of the card slot it lands in.",
+  "order": 99,
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 84,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "Units": {
+      "unit_adm_tchnoarchuniq_default": {
+        "upg_adm_tchnoarchuniq_repairarm": {
+          "Key": "Ctrl+F7"
+        }
+      }
+    },
+    "UpgradePlans": {
+      "unit_adm_tchnoarchuniq_default": [
+        "upg_adm_tchnoarchuniq_selfrepair",
+        "upg_adm_tchnoarchuniq_repairarm"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "opt:upg_adm_tchnoarchuniq_repairarm",
+      "label": "the option's panel: the upgrade's keys, no ability rows",
+      "contains": [
+        "boxes [Master of Machines \u00b7 Technoarcheologist only] [Wargear menu \u00b7 every unit overridden]",
+        "Cast mode@190 off"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "option_panel"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_tchnoarchuniq_default",
+      "tab": "units",
+      "slot": "plan:1",
+      "label": "the planned item: the ability's key and the generic key of the slot it lands in",
+      "contains": [
+        "boxes [Master of Machines \u00b7 Technoarcheologist only] [Order_Slot_8 \u00b7 every unit]",
+        "Cast mode@190,"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "plan_panel"
+    },
+    {
+      "do": "editor",
+      "close": true
+    },
+    {
+      "do": "waitUntil",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 2000,
+      "tolerance": 5
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 2000,
+      "tolerance": 5
+    },
+    {
+      "do": "press",
+      "keys": "U",
+      "after": 1.5
+    },
+    {
+      "do": "screenshot",
+      "name": "menu_open"
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F7",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the unit's own key bought Master of Machines",
+      "what": "upgrades",
+      "upgrade": "upg_adm_tchnoarchuniq_repairarm",
+      "perSquad": [
+        1
+      ],
+      "timeout": 25
+    }
+  ]
+}

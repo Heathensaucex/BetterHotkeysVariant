@@ -1,0 +1,6 @@
+﻿bin/
+obj/
+host/generation
+*.user
+*.suo
+.vs/

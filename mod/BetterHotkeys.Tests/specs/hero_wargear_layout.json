@@ -1,0 +1,164 @@
+{
+  "name": "hero_wargear_layout",
+  "description": "Editor matches the game's HUD: the Chronomancer's wargear menu (double slot, hidden attach-buff slot, grid and keys), keys of planned upgrades (buying order, ability override C), power node and requisition point upgrades.",
+  "spot": [
+    -176,
+    12,
+    30
+  ],
+  "order": 95,
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [
+      {
+        "unit": "unit_nec_chronomancuniq_default",
+        "slot": 1,
+        "x": -176,
+        "y": 12
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "GameActionKeys": {
+      "InGameStructureCommands/Structure_Slot_0": "Ctrl+F9",
+      "Gameplay/SelectHq": "Ctrl+F7"
+    },
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "unit_nec_chronomancuniq_default": [
+        "upg_nec_chronomancuniq_boost_cp",
+        "upg_nec_chronomancuniq_attach_restorationbuff",
+        "upg_nec_chronomancuniq_timefreeze_bubble"
+      ]
+    },
+    "Abilities": {
+      "abi_nec_chronomancuniq_timefreeze_bubble": {
+        "Key": "C"
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Chronomancer exists",
+      "what": "units",
+      "unit": "unit_nec_chronomancuniq",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_nec_chronomancuniq",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "label": "Chronomancer: the wargear menu as the game lays it out, planned upgrades show their ability keys",
+      "contains": [
+        "'Chronometron'@2,0 I, 'Autodivinator'@3,0 O, 'Photonic Transubjector'@2,1 P",
+        "'Reanimation Crypts'@4,0 L",
+        "slots shown 5 of 6",
+        "planned keys - - C"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "1_chrono_editor"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_nec_powernode_edge_s1",
+      "tab": "units",
+      "label": "Necron power node: its generators",
+      "contains": [
+        "upg_nec_powergenerator1",
+        "upg_nec_powergenerator3"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_com_requisition_s1~Necron",
+      "tab": "units",
+      "label": "Requisition point under Necron: the Protocol Relay only",
+      "contains": [
+        "upgrades: upg_nec_listeningpost max 1"
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:Necron",
+      "tab": "units"
+    },
+    {
+      "do": "screenshot",
+      "name": "2_nec_buildmenu_editor"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "Order_Slot_6",
+      "tab": "units",
+      "label": "ability tooltip: text and its cooldown",
+      "contains": [
+        "ability abi_nec_chronomancuniq_timefreeze_single: text yes",
+        "Cooldown="
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "3_tooltip_ability"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "slot": "opt:upg_nec_chronomancuniq_timefreeze_bubble",
+      "tab": "units",
+      "label": "upgrade tooltip: its time; its ability adds nothing new, so only its raw data",
+      "contains": [
+        "upgrade upg_nec_chronomancuniq_timefreeze_bubble: text yes",
+        "Upgrade time=",
+        "ability abi_nec_chronomancuniq_timefreeze_bubble",
+        "ability abi_nec_chronomancuniq_timefreeze_bubble: text yes; all shown above"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "4_tooltip_upgrade"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "slot": "res:0",
+      "tab": "units",
+      "label": "research tooltip: its duration",
+      "contains": [
+        "research ",
+        "Duration="
+      ]
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_skivanguard_radium_default",
+      "tab": "units",
+      "label": "unit tooltip: its game data",
+      "contains": [
+        "unit unit_adm_skivanguard_radium_default: text yes"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "5_tooltip_unit"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

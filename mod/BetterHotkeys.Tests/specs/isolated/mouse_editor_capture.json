@@ -1,0 +1,71 @@
+{
+  "name": "mouse_editor_capture",
+  "description": "The editor's key capture accepts a mouse button: pressing Mouse4 in the capture popup records Mouse 4.",
+  "order": 79,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 60,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "battle and a unit are ready",
+      "what": "units",
+      "unit": "unit_ork_gretchin",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "editor",
+      "label": "open the editor",
+      "tab": "global"
+    },
+    {
+      "do": "editor",
+      "label": "start key capture",
+      "capture": "start"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.3
+    },
+    {
+      "do": "press",
+      "keys": "Mouse4",
+      "after": 0.4
+    },
+    {
+      "do": "editor",
+      "label": "the capture shows Mouse 4",
+      "contains": [
+        "captured Mouse 4"
+      ]
+    },
+    {
+      "do": "editor",
+      "label": "close the editor",
+      "close": true
+    }
+  ],
+  "spot": [
+    60,
+    44,
+    15
+  ]
+}

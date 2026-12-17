@@ -1,0 +1,105 @@
+{
+  "name": "structure_keys",
+  "description": "A building's order slots are the game's Structure Hotkeys (Set Rally Point is Structure_Order_Slot_1): the editor's 'every building' box (named by the slot, not the action) and the Global tab set the same key. Clearing a game key leaves it with no key. The editor's build menu is the HUD's, slot by slot.",
+  "order": 3,
+  "profile": {
+    "AutoCastByDefault": [],
+    "GameActionKeys": {
+      "InGameStructureCommands/Structure_Order_Slot_1": "F8",
+      "InGameStructureCommands/Structure_Research_4": "None"
+    }
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "tab": "units",
+      "slot": "Structure_Order_Slot_1",
+      "label": "the rally point's every-building key is the game's Set Rally Point",
+      "contains": [
+        "[Order slot 2 \u00b7 every building]"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "rally_editor"
+    },
+    {
+      "do": "editor",
+      "close": true
+    },
+    {
+      "do": "assert",
+      "what": "gameAction",
+      "action": "InGameStructureCommands/Structure_Order_Slot_1",
+      "keys": [
+        "F8"
+      ],
+      "absent": [
+        "T"
+      ],
+      "label": "Set Rally Point is on F8"
+    },
+    {
+      "do": "assert",
+      "what": "gameAction",
+      "action": "InGameStructureCommands/Structure_Research_4",
+      "absent": [
+        "Period"
+      ],
+      "label": "a cleared game key has no key"
+    },
+    {
+      "do": "select",
+      "unit": "bdg_adm_hq",
+      "count": 1,
+      "anywhere": true,
+      "type": "Structure"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "what": "log",
+      "since": "start",
+      "contains": "Structure_Order_Slot_1=abi_place_rally_point:F8",
+      "label": "the HQ card's rally point is on F8"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "screenshot",
+      "name": "builder_menu"
+    },
+    {
+      "do": "assert",
+      "what": "log",
+      "since": "start",
+      "contains": "Editor build menu matches the HUD for builder:unit_adm_datasmith",
+      "label": "the builder's menu is the HUD's, slot by slot",
+      "timeout": 5
+    },
+    {
+      "do": "assert",
+      "what": "log",
+      "since": "start",
+      "contains": "differs from the",
+      "absent": true,
+      "label": "no menu or card differs"
+    }
+  ]
+}

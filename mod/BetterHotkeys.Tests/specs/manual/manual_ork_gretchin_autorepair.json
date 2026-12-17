@@ -1,0 +1,260 @@
+{
+  "name": "manual_ork_gretchin_autorepair",
+  "description": "Manual arena away from the main bases: a new Ork HQ with a Gretchin on its south edge in enemy range, two Unaware passive Necron Warrior squads, HQ damaged by setHealth; checks the Gretchin auto-repair in combat and the idle-builder hotkey, then leaves the game running.",
+  "order": 1,
+  "timeoutSeconds": 120,
+  "spot": [
+    2,
+    44,
+    60
+  ],
+  "arena": {
+    "playerFaction": "Ork",
+    "enemyFaction": "Necron",
+    "aiOff": true,
+    "fogOff": true,
+    "removePlayerArmy": false,
+    "removeEnemyArmy": false,
+    "resources": [
+      {
+        "slot": 1,
+        "type": "Requisition",
+        "amount": 2000,
+        "adjust": "Set"
+      },
+      {
+        "slot": 1,
+        "type": "Power",
+        "amount": 2000,
+        "adjust": "Set"
+      },
+      {
+        "slot": 1,
+        "type": "Waaagh",
+        "amount": 2000,
+        "adjust": "Set"
+      }
+    ],
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 2,
+        "y": 20,
+        "count": 1
+      },
+      {
+        "unit": "unit_nec_warrior_gaussflayer_default",
+        "slot": 2,
+        "x": -1,
+        "y": -30,
+        "count": 2,
+        "spacing": 6,
+        "stance": 2,
+        "unaware": true,
+        "passive": true
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [
+      "_reinforcement"
+    ],
+    "SelectIdleBuilders": "Backquote",
+    "Units": {
+      "unit_ork_gretchin_blasta_default": {
+        "abi_ork_gretchin_repair": {
+          "AutoCastByDefault": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "spawnStructure",
+      "label": "remote Ork HQ",
+      "structure": "bdg_ork_hq_s1",
+      "slot": 1,
+      "at": [
+        [
+          2,
+          44
+        ]
+      ]
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "Ork HQ positions",
+      "what": "positions",
+      "unit": "bdg_ork_hq",
+      "min": 2
+    },
+    {
+      "do": "assert",
+      "label": "Gretchin positions",
+      "what": "positions",
+      "unit": "unit_ork_gretchin",
+      "min": 2
+    },
+    {
+      "do": "assert",
+      "label": "Necron Warrior squads",
+      "what": "positions",
+      "unit": "unit_nec_warrior",
+      "min": 3
+    },
+    {
+      "do": "setHealth",
+      "label": "damage the remote HQ",
+      "unit": "bdg_ork_hq",
+      "percent": 50
+    },
+    {
+      "do": "assert",
+      "label": "Gretchin Repair auto-cast is on at spawn",
+      "what": "autocast",
+      "ability": "repair",
+      "unit": "unit_ork_gretchin",
+      "timeout": 5,
+      "on": true
+    },
+    {
+      "do": "stats",
+      "label": "Gretchin repair data",
+      "kind": "ability",
+      "id": "abi_ork_gretchin_repair"
+    },
+    {
+      "do": "cursor",
+      "label": "focus the camera on the remote test area",
+      "world": [
+        2,
+        44
+      ],
+      "after": 0.5
+    },
+    {
+      "do": "assert",
+      "label": "remote HQ health before the fight",
+      "what": "health",
+      "unit": "bdg_ork_hq",
+      "type": "Structure",
+      "min": 0
+    },
+    {
+      "do": "assert",
+      "label": "Gretchin health before the fight",
+      "what": "health",
+      "unit": "unit_ork_gretchin",
+      "type": "Unit",
+      "min": 0
+    },
+    {
+      "do": "wait",
+      "seconds": 4
+    },
+    {
+      "do": "assert",
+      "label": "remote HQ health after 4 seconds",
+      "what": "health",
+      "unit": "bdg_ork_hq",
+      "type": "Structure",
+      "min": 0.51
+    },
+    {
+      "do": "assert",
+      "label": "Gretchin health after 4 seconds",
+      "what": "health",
+      "unit": "unit_ork_gretchin",
+      "type": "Unit",
+      "min": 0.99
+    },
+    {
+      "do": "move",
+      "label": "manual move order for the Gretchin",
+      "unit": "unit_ork_gretchin",
+      "to": [
+        32,
+        30
+      ]
+    },
+    {
+      "do": "snapshot",
+      "name": "after-manual-move"
+    },
+    {
+      "do": "setHealth",
+      "label": "damage the HQ while the Gretchin moves",
+      "unit": "bdg_ork_hq",
+      "percent": 50
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "assert",
+      "label": "the manual move is still in effect",
+      "what": "order",
+      "unit": "unit_ork_gretchin",
+      "equals": "Move"
+    },
+    {
+      "do": "assert",
+      "label": "auto-repair did not override the manual move",
+      "what": "log",
+      "contains": "Auto-repair: unit_ork_gretchin",
+      "since": "after-manual-move",
+      "absent": true
+    },
+    {
+      "do": "assert",
+      "label": "the manual move completed",
+      "what": "order",
+      "unit": "unit_ork_gretchin",
+      "notEquals": "Move",
+      "timeout": 15
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "assert",
+      "label": "auto-repair resumed after the manual move",
+      "what": "log",
+      "contains": "Auto-repair: unit_ork_gretchin",
+      "since": "after-manual-move",
+      "timeout": 8
+    },
+    {
+      "do": "press",
+      "label": "idle-builder hotkey while the local repairer is busy",
+      "keys": "Backquote",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "idle-builder hotkey skips the repairing Gretchin and construct-only Boyz",
+      "what": "selection",
+      "exclude": [
+        "unit_ork_shootaboy"
+      ],
+      "notNear": [
+        4.5,
+        47.3,
+        60
+      ]
+    },
+    {
+      "do": "screenshot",
+      "label": "remote auto-repair arena",
+      "name": "ork_gretchin_autorepair_remote"
+    }
+  ]
+}

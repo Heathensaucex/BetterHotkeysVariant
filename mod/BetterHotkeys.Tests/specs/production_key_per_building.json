@@ -1,0 +1,93 @@
+{
+  "name": "production_key_per_building",
+  "description": "A production key set for one building only (the HQ's Datasmith): pressing it with the HQ selected produces a Datasmith (the mod presses the HQ's production button); other buildings keep the slot's key.",
+  "order": 52,
+  "profile": {
+    "AutoCastByDefault": [],
+    "Buildings": {
+      "bdg_adm_hq": "Ctrl+F3"
+    },
+    "Units": {
+      "bdg_adm_hq_s1": {
+        "unit_adm_datasmith_standard_default": {
+          "Key": "Ctrl+F6"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F3",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the HQ is selected",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_adm_hq"
+      ]
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 2000
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 2000
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F6",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the mod pressed the HQ's Datasmith button",
+      "what": "log",
+      "contains": "-> unit_adm_datasmith_standard_default (production) on bdg_adm_hq"
+    },
+    {
+      "do": "assert",
+      "label": "a Datasmith was paid for",
+      "what": "resource",
+      "type": "Requisition",
+      "max": 1999
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "tab": "units",
+      "label": "the HQ's card (seen in battle) has no production buttons among its orders",
+      "contains": [
+        "card: Structure_Order_Slot_0 abi_self_destruction"
+      ],
+      "lacks": [
+        "| Structure_Slot_0 ",
+        "| Structure_Slot_1 "
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "hq_editor"
+    },
+    {
+      "do": "screenshot",
+      "name": "hq_production"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

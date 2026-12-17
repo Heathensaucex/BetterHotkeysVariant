@@ -1,0 +1,166 @@
+{
+  "name": "shared_keys_conflicts",
+  "description": "Shared key: the Datasmith's Repair takes Tab, the game's Cycle Selected Units key, marked Shared: Tab fires Repair while it is selected, silently. Unshared, the mod warns that the override shadows the global key. Two buttons on one key: the mod writes the conflict to conflicts.txt.",
+  "order": 63,
+  "spot": [
+    173,
+    105,
+    40
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 173,
+        "y": 105
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "Units": {
+      "unit_adm_datasmith_standard_default": {
+        "abi_adm_datasmith_repair": {
+          "Key": "Tab",
+          "Shared": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith at the spot",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "press",
+      "keys": "Tab",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Tab fires Repair",
+      "what": "log",
+      "contains": "Key Tab -> abi_adm_datasmith_repair"
+    },
+    {
+      "do": "assert",
+      "label": "the game's Tab action is off while the Datasmith is selected",
+      "what": "log",
+      "contains": "CycleMainSelection off while",
+      "since": "start"
+    },
+    {
+      "do": "assert",
+      "label": "shared: no warning",
+      "what": "log",
+      "contains": "shadows global",
+      "absent": true,
+      "since": "start"
+    },
+    {
+      "do": "press",
+      "keys": "Escape",
+      "after": 0.5
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_adm_datasmith_standard_default": {
+            "abi_adm_datasmith_repair": {
+              "Key": "Tab"
+            }
+          }
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "snapshot",
+      "name": "unshared"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "assert",
+      "label": "not shared: the mod warns",
+      "what": "log",
+      "contains": "shadows global",
+      "since": "start",
+      "timeout": 3
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_adm_datasmith_standard_default": {
+            "abi_adm_datasmith_repair": {
+              "Key": "Ctrl+F9"
+            },
+            "abi_adm_general_hero_reinforcement": {
+              "Key": "Ctrl+F9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "assert",
+      "label": "two buttons on one key: warned",
+      "what": "log",
+      "contains": "both use Ctrl+F9",
+      "since": "start",
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "and written to conflicts.txt",
+      "what": "file",
+      "name": "conflicts.txt",
+      "contains": "both use Ctrl+F9"
+    }
+  ]
+}

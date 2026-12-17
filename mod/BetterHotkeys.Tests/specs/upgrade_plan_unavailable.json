@@ -1,0 +1,30 @@
+{
+  "name": "upgrade_plan_unavailable",
+  "description": "No Noosphere network: the Plasma Caliver option is offered but its slot condition (Noosphere level 4 achieved) fails. The BuyUpgradePlan key must log it as unavailable, request nothing and spend nothing. Runs before upgrade_plan (order 10): that test raises the slot's Noosphere level for the rest of the mission.",
+  "order": 10,
+  "spot": [166, 95, 25],
+  "arena": {
+    "IgnoreUpgradeResearch": true,
+    "spawns": [ { "unit": "unit_adm_skivanguard_radium_default", "slot": 1, "x": 166, "y": 95, "count": 2 } ],
+    "income": [ { "slot": 1, "gather": false } ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": { "unit_adm_skivanguard_radium_default": [ "upg_adm_skivanguard_plasmacaliv*3" ] }
+  },
+  "steps": [
+    { "do": "waitUntil", "label": "two Vanguard squads at the spot", "what": "units", "unit": "unit_adm_skivanguard", "min": 2, "timeout": 30 },
+    { "do": "assert", "label": "Noosphere level below 4 (arena prerequisite: no network)", "what": "noosphere", "max": 3, "setup": true },
+    { "do": "select", "unit": "unit_adm_skivanguard", "count": 2 },
+    { "do": "setResource", "type": "Power", "amount": 100 },
+    { "do": "setResource", "type": "Requisition", "amount": 200 },
+    { "do": "dump", "unit": "unit_adm_skivanguard", "max": 1 },
+    { "do": "press", "keys": "Ctrl+F8", "after": 2.5 },
+    { "do": "assert", "label": "mod logs the option as unavailable", "what": "log", "contains": "unavailable:" },
+    { "do": "assert", "label": "mod requests nothing", "what": "log", "contains": "requesting", "absent": true },
+    { "do": "assert", "label": "nothing bought", "what": "upgrades", "upgrade": "upg_adm_skivanguard_plasmacaliv", "perSquad": [0, 0] },
+    { "do": "assert", "label": "no requisition spent", "what": "resource", "type": "Requisition", "equals": 200, "tolerance": 0.01 },
+    { "do": "assert", "label": "no power spent", "what": "resource", "type": "Power", "equals": 100, "tolerance": 0.01 }
+  ]
+}

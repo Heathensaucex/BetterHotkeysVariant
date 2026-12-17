@@ -1,0 +1,76 @@
+{
+  "name": "gretchin_autocast",
+  "description": "Repro: AutoCastByDefault on the Ork Gretchin's pre-installed Repair (abi_ork_gretchin_repair) must turn auto-cast on when the squad's card is built.",
+  "order": 71,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 166,
+        "y": 95
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "Units": {
+      "unit_ork_gretchin_blasta_default": {
+        "abi_ork_gretchin_repair": {
+          "AutoCastByDefault": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Gretchin spawned",
+      "what": "units",
+      "unit": "unit_ork_gretchin",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "select",
+      "unit": "unit_ork_gretchin",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "dump",
+      "unit": "unit_ork_gretchin",
+      "max": 1
+    },
+    {
+      "do": "assert",
+      "label": "Gretchin Repair auto-cast is ON",
+      "what": "autocast",
+      "ability": "repair",
+      "timeout": 5,
+      "on": true
+    },
+    {
+      "do": "assert",
+      "label": "mod logged auto-cast on by default",
+      "what": "log",
+      "contains": "auto-cast on by default (abi_ork_gretchin_repair)",
+      "since": "start"
+    }
+  ],
+  "spot": [
+    166,
+    95,
+    15
+  ]
+}

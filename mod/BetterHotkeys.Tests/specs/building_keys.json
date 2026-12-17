@@ -1,0 +1,49 @@
+{
+  "name": "building_keys",
+  "description": "Building hotkey: Ctrl+F3 selects your HQ, from any selection.",
+  "order": 64,
+  "spot": [
+    145,
+    105,
+    3
+  ],
+  "arena": {
+    "spawns": []
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "Buildings": {
+      "bdg_adm_hq": "Ctrl+F3"
+    }
+  },
+  "steps": [
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1,
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F3",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the HQ is selected",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_adm_hq"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the mod's building key fired",
+      "what": "log",
+      "contains": "bdg_adm_hq"
+    }
+  ]
+}

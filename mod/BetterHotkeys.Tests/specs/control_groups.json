@@ -1,0 +1,36 @@
+{
+  "name": "control_groups",
+  "description": "ControlGroupMode Several keeps a unit in its other groups; RemoveFromGroupModifier + group key takes the selection out of that group.",
+  "spot": [289, -156, 30],
+  "arena": {
+    "spawns": [ { "unit": "unit_adm_skivanguard_radium_default", "slot": 1, "x": 289, "y": -156, "count": 3 } ]
+  },
+  "profile": { "AutoCastByDefault": [], "ControlGroupMode": "Several", "RemoveFromGroupModifier": "CapsLock" },
+  "steps": [
+    { "do": "waitUntil", "label": "squads A, B, C at the spot", "what": "units", "unit": "unit_adm_skivanguard", "min": 3, "timeout": 30 },
+    { "do": "select", "unit": "unit_adm_skivanguard", "count": 1 },
+    { "do": "snapshot", "name": "A" },
+    { "do": "select", "unit": "unit_adm_skivanguard", "count": 2 },
+    { "do": "snapshot", "name": "AB" },
+    { "do": "press", "keys": "Ctrl+Digit1" },
+    { "do": "assert", "label": "group 1 = A, B", "what": "group", "group": 1, "sameAs": "AB" },
+    { "do": "select", "unit": "unit_adm_skivanguard", "skip": 1, "count": 2 },
+    { "do": "snapshot", "name": "BC" },
+    { "do": "press", "keys": "Ctrl+Digit2" },
+    { "do": "assert", "label": "group 2 = B, C", "what": "group", "group": 2, "sameAs": "BC" },
+    { "do": "assert", "label": "Several: B still in group 1", "what": "group", "group": 1, "sameAs": "AB" },
+    { "do": "assert", "label": "mod restored the membership", "what": "log", "contains": "Control groups (Several)" },
+    { "do": "press", "keys": "Digit1", "after": 0.8 },
+    { "do": "assert", "label": "key 1 selects A, B", "what": "selectionIs", "snapshot": "AB" },
+    { "do": "wait", "seconds": 0.6 },
+    { "do": "press", "keys": "Digit2", "after": 0.8 },
+    { "do": "assert", "label": "key 2 selects B, C", "what": "selectionIs", "snapshot": "BC" },
+    { "do": "select", "unit": "unit_adm_skivanguard", "skip": 1, "count": 1 },
+    { "do": "press", "keys": "CapsLock+Digit1", "after": 0.8 },
+    { "do": "assert", "label": "B removed from group 1", "what": "group", "group": 1, "sameAs": "A" },
+    { "do": "assert", "label": "mod log line", "what": "log", "contains": "Remove from group 1" },
+    { "do": "wait", "seconds": 0.6 },
+    { "do": "press", "keys": "Digit1", "after": 0.8 },
+    { "do": "assert", "label": "key 1 now selects only A", "what": "selectionIs", "snapshot": "A" }
+  ]
+}

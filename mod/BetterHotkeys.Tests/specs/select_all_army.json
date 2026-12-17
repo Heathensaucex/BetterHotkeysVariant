@@ -1,0 +1,11 @@
+{
+  "name": "select_all_army",
+  "description": "The SelectAllArmy key selects every own combat unit and hero, no builders (Datasmiths).",
+  "profile": { "AutoCastByDefault": [], "SelectAllArmy": "Ctrl+F7" },
+  "steps": [
+    { "do": "select", "unit": "unit_adm_datasmith", "count": 1 },
+    { "do": "press", "keys": "Ctrl+F7", "after": 1.0 },
+    { "do": "assert", "label": "every own non-builder unit selected, no Datasmith", "what": "selection", "allOwn": "", "exclude": [ "unit_adm_datasmith" ], "include": [ "unit_adm_skivanguard" ] },
+    { "do": "assert", "label": "mod log line", "what": "log", "contains": "Select all army:" }
+  ]
+}

@@ -1,0 +1,43 @@
+0.9.10
+- Mouse buttons: Mouse 1-5 (left, right, middle, back, forward) are now bindable in the editor and profile.json, for keys, chords and modifier settings. The mod reads the game's own mouse bindings for its conflicts and key handling, and can rebind a game action to a mouse button. Mouse 4/5 are the side buttons.
+- Game hotkeys already bound to a mouse button in the game's Controls menu, such as Attack Move on Mouse 4, now stay with the game and show their mouse key in the editor instead of appearing unbound. The mod no longer swallows those game-owned keys.
+
+0.9.9
+- Auto-cast at spawn: the setting now sets auto-cast once when an ability appears, instead of turning it back on after you turn it off. Right-clicking an ability to turn its auto-cast off now sticks.
+
+0.9.8
+- Wargear menu keys: the editor now lists every Wargear_Slot button the game creates, including repeated options (Canoptek Wraiths: 7 buttons). The buttons follow the game's upgrade slots, so there is no second runtime list to drift.
+- Shared keys: a key used by both a unit ability (InGameCommands) and a wargear option (InGameCommandsWargear) no longer blocks either one. The HUD badge shows the key the button really has, including wargear-row abilities whose game badge showed a different ability key.
+- Passive weapons and empty upgrade slots no longer reserve a key or hide another button's badge.
+
+0.9.7
+- Auto-repair in combat: a repair unit with auto-cast on now keeps repairing a damaged nearby own building even when enemies are in range, instead of switching to its weapon. The repair is issued as a UseAbility order for that unit, taking priority over automatic shooting. Manual moves, attacks and attack-moves are respected and finish before auto-repair resumes. Turning auto-cast off still stops it.
+
+0.9.6
+- Select closest idle builder: a builder is idle only when it is not constructing or repairing; moving alone does not make it busy. On Orks the default Repairers filter selects only Gretchin and Mekboy, never construct-only Boyz, with no fallback to Boyz when they are busy or absent. The Builders setting includes construct-only builders.
+
+0.9.5
+- Auto-repair: a Gretchin or other repair unit with auto-cast on now starts repairing a damaged nearby own building. The auto-cast button was turning on without the repair starting; the mod now issues the repair for idle repair units, without changing the selection. Turning auto-cast off stops it, and a manual target still works.
+
+0.9.4
+- Hotkeys: modifier + key (for example Alt+Q) no longer also triggers the plain key action (for example Q): fixes Attack on Q and Upgrade/Wargear on Alt+Q both firing, and the same with Ctrl.
+- "Select idle builders" is now "Select closest idle builder": the nearest idle builder to the mouse pointer is selected first, then the next nearest on further presses. Repair-capable builders still come first on Orks.
+- Auto-cast defaults are active at spawn without needing a first selection, and without changing the selection. Every owned squad gets the default as soon as its ability exists; a toggle by hand still sticks.
+- Added Traditional Chinese localization for the editor's own labels (needs native speaker validation; the game's own names and tooltips follow the game).
+
+0.9.2
+- Quick-cast attack-move (optional, Global tab -> Defaults -> "Quick-cast attack-move"): pressing Attack-Move confirms immediately at the cursor without a left click.
+- Command-card hotkeys (Retreat, Attack-Move, abilities) now fire on key down instead of key up, preventing dropped Retreat/Attack-Move orders during fast selection switches or clicks; overlapping remapped card keys no longer drop releases.
+- Auto-cast: enabling "Auto-cast at spawn" mid-battle now applies to already-seen squads, non-main squads in multi-selections, and abilities acquired from upgrades once installed (e.g. Chronomancer's Chronometron); Alt + ability key now toggles auto-cast on all selected squads.
+- Hotkey priority: keys explicitly set in the editor (including generic slot layout) now prevail over and shadow base-game global keys instead of being blocked; untouched base-game slots are no longer blocked by base-game globals; rebinding unbound or composite-only game actions to plain keys now works; changes in the game's Controls menu refresh immediately.
+- Editor: build-menu per-building key overrides are now used when checking builder card conflicts (no false conflict against the overridden slot key).
+
+0.9.1
+- Editor: fixed distinct Ork characters (Alpha Squig, Buzzsnap) being merged into other heroes; fixed Technoarcheologist ability slot caching while HUD fills.
+
+0.9.0
+- First public beta release.
+- In-game editor (Ctrl+Shift+F10): unit cards with the game's icons, default card, every game hotkey, build menu page per faction.
+- Generic card layout, per-ability and per-unit key overrides, chords on any key, key conflict warnings in the editor.
+- Auto-cast toggle (Alt + ability key) and auto-cast by default, Shift-queue, quick-cast, one squad per press with several selected.
+- Upgrade and research plans bought with one key; a key per stance; idle builders, select all army, building keys, deploy first reserve; control group options.

@@ -1,0 +1,130 @@
+{
+  "name": "box_select_builders",
+  "order": 30,
+  "description": "Setting BoxSelectSkipsBuilders: a mouse box over a Vanguard squad and a Datasmith selects the Vanguards only; a box over the Datasmith alone still selects it.",
+  "spot": [
+    -69,
+    -86,
+    30
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": -85,
+        "y": -86
+      },
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": -51,
+        "y": -86
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BoxSelectSkipsBuilders": true
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith at the spot",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -93,
+        -92
+      ],
+      "button": "down"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -68.0,
+        -87
+      ],
+      "focus": false
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -43,
+        -82
+      ],
+      "focus": false,
+      "button": "up",
+      "after": 0.8
+    },
+    {
+      "do": "assert",
+      "label": "box over both: Vanguards only",
+      "what": "selection",
+      "include": [
+        "unit_adm_skivanguard"
+      ],
+      "exclude": [
+        "unit_adm_datasmith"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the mod left the builder out",
+      "what": "log",
+      "contains": "Box select: left out 1 builder(s)"
+    },
+    {
+      "do": "screenshot",
+      "name": "box_both"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -59,
+        -92
+      ],
+      "button": "down"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -51.0,
+        -87
+      ],
+      "focus": false
+    },
+    {
+      "do": "cursor",
+      "world": [
+        -43,
+        -82
+      ],
+      "focus": false,
+      "button": "up",
+      "after": 0.8
+    },
+    {
+      "do": "screenshot",
+      "name": "box_builder"
+    },
+    {
+      "do": "assert",
+      "label": "box over the Datasmith alone: selected",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_adm_datasmith"
+      ]
+    }
+  ]
+}

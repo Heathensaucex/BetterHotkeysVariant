@@ -1,0 +1,213 @@
+{
+  "name": "editor_look",
+  "description": "Screenshots of the editor: a Datasmith card with its build menu, a Skitarii Vanguard card with its wargear plan, the HQ's production and research panels, the Global tab. Checks the editor reads the build menu, production and per-slot upgrade limits, and lists one entry per displayed name. Also: a key used three times on the Datasmith is flagged, and each faction's build menu has its own page. Two mod hotkeys on one key are listed in the Global tab, and a card's stance key isn't flagged against its own hotkey.",
+  "spot": [
+    166,
+    95,
+    25
+  ],
+  "order": 90,
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 166,
+        "y": 95
+      },
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 170,
+        "y": 100
+      }
+    ]
+  },
+  "profile": {
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "unit_adm_skivanguard_radium_default": [
+        "upg_adm_skivanguard_plasmacaliv*2",
+        "upg_adm_skivanguard_moremodels"
+      ]
+    },
+    "DeployFirstReserve": "Ctrl+F11",
+    "StanceHold": "Ctrl+F11"
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Datasmith exists",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_datasmith",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "screenshot",
+      "name": "0_hud_datasmith"
+    },
+    {
+      "do": "editor",
+      "slot": "Order_Slot_5",
+      "label": "Datasmith: build menu read, one entry per displayed name",
+      "contains": [
+        "build menu: bdg_",
+        "duplicate names: none"
+      ],
+      "unit": "unit_adm_datasmith_standard_default"
+    },
+    {
+      "do": "screenshot",
+      "name": "1_editor_datasmith_repair"
+    },
+    {
+      "do": "assert",
+      "label": "log: catalog read with translated names",
+      "what": "log",
+      "contains": "names translated",
+      "since": "start"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_skivanguard_radium_default",
+      "slot": "Order_Slot_1",
+      "label": "Vanguard: plasma calivers up to 3 (three slots offer them), more models once",
+      "contains": [
+        "upg_adm_skivanguard_plasmacaliv max 3",
+        "upg_adm_skivanguard_moremodels max 1"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "2_editor_vanguard_plan"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_skivanguard_radium_default",
+      "slot": "cmd:0"
+    },
+    {
+      "do": "screenshot",
+      "name": "3_editor_stance_command"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "slot": null,
+      "label": "HQ: production read",
+      "contains": [
+        "production: Character[",
+        "unit_adm_datasmith_standard_default"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "4_editor_building"
+    },
+    {
+      "do": "profile",
+      "set": {
+        "Units": {
+          "unit_adm_datasmith_standard_default": {
+            "abi_adm_datasmith_repair": {
+              "Key": "D"
+            }
+          }
+        },
+        "GameActionKeys": {
+          "InGameCommandsBuilding/Building_Slot_0": "D"
+        }
+      }
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_datasmith_standard_default",
+      "slot": "Order_Slot_5",
+      "label": "Datasmith: D on reinforce, repair and a build menu slot is shown as a conflict",
+      "contains": [
+        "conflicts: D ",
+        "Hold position  \u00b7  Deploy first reserve"
+      ]
+    },
+    {
+      "do": "editor",
+      "tab": "global",
+      "label": "Global tab: two mod hotkeys on one key are listed",
+      "contains": [
+        "global conflicts: Ctrl+F11: Deploy first reserve \u00b7 Hold position (all fire)"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "7b_editor_global_conflicts"
+    },
+    {
+      "do": "screenshot",
+      "name": "7_editor_datasmith_conflict"
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:AdeptusMechanicus",
+      "faction": "AdeptusMechanicus",
+      "slot": null,
+      "label": "the faction's build menu page",
+      "contains": [
+        "build menus: "
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "8_editor_buildmenu_adm"
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:Necron",
+      "faction": "Necron",
+      "slot": null
+    },
+    {
+      "do": "screenshot",
+      "name": "9_editor_buildmenu_nec"
+    },
+    {
+      "do": "editor",
+      "close": true
+    },
+    {
+      "do": "editor",
+      "label": "opened with no tab: Global"
+    },
+    {
+      "do": "screenshot",
+      "name": "5_editor_global"
+    },
+    {
+      "do": "editor",
+      "close": true
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "press",
+      "keys": "U",
+      "after": 1.0
+    },
+    {
+      "do": "screenshot",
+      "name": "6_hud_vanguard_upgrades"
+    }
+  ]
+}

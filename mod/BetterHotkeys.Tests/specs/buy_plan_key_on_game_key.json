@@ -1,0 +1,94 @@
+{
+  "name": "buy_plan_key_on_game_key",
+  "order": 12,
+  "description": "The Buy upgrade plan key on U, the game's open-wargear-menu key: the mod key takes U (the menu no longer opens), and the conflict is reported. With nothing affordable nothing is bought and no menu stays open.",
+  "spot": [
+    166,
+    95,
+    25
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 166,
+        "y": 95
+      }
+    ],
+    "income": [
+      {
+        "slot": 1,
+        "gather": false
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "U",
+    "UpgradePlans": {
+      "unit_adm_skivanguard_radium_default": [
+        "upg_adm_skivanguard_moremodels"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Vanguard squad",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 0
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 0
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "assert",
+      "label": "the game's wargear-menu action lost U to the mod key",
+      "what": "log",
+      "contains": "InGameCommands/ToggleUpgradeMenu: no key",
+      "since": "start",
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "and the conflict is reported",
+      "what": "file",
+      "name": "conflicts.txt",
+      "contains": "takes it from the game's InGameCommands/ToggleUpgradeMenu"
+    },
+    {
+      "do": "press",
+      "keys": "U",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the plan key ran",
+      "what": "log",
+      "contains": "Upgrade plan"
+    },
+    {
+      "do": "screenshot",
+      "name": "buy_plan_U_no_menu"
+    }
+  ]
+}

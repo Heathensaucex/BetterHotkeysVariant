@@ -1,0 +1,170 @@
+{
+  "name": "panel_layout",
+  "description": "The right panel has the same rows in the same place whatever is selected (a card ability, an order, a stance, a wargear option, production, research, the build menu, a planned upgrade); rows that don't apply are greyed. The tooltip comes after them.",
+  "order": 97,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "editor",
+      "unit": "unit_nec_chronomancuniq_default",
+      "tab": "units",
+      "slot": "Order_Slot_6",
+      "label": "card ability panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_card_ability"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_electropriest_gauntlets_default",
+      "tab": "units",
+      "slot": "Order_Slot_0",
+      "label": "card order panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_card_order"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_electropriest_gauntlets_default",
+      "tab": "units",
+      "slot": "cmd:2",
+      "label": "stance panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_stance"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_skimarshaluniq_default",
+      "tab": "units",
+      "slot": "opt:upg_adm_skimarshaluniq_aurabuff",
+      "label": "wargear option panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_wargear_option"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "tab": "units",
+      "slot": "prod:1",
+      "label": "production panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_production"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_adm_hq_s1",
+      "tab": "units",
+      "slot": "res:0",
+      "label": "research panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_research"
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:Necron",
+      "tab": "units",
+      "slot": "build:0",
+      "label": "build menu panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_build_menu"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_electropriest_gauntlets_default",
+      "tab": "units",
+      "slot": null
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_electropriest_gauntlets_default",
+      "tab": "units",
+      "click": "Option|opt:upg_adm_electropriest_moremodels"
+    },
+    {
+      "do": "editor",
+      "unit": "unit_adm_electropriest_gauntlets_default",
+      "tab": "units",
+      "slot": "plan:0",
+      "label": "plan panel",
+      "contains": [
+        "Title@0, Hotkeys@104",
+        "Cast mode@190",
+        "Auto-cast at spawn@256",
+        "Ability multicast@322",
+        "Reset@361"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "panel_plan"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

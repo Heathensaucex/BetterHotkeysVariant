@@ -1,0 +1,21 @@
+{
+  "name": "smoke",
+  "description": "The arena starts, a Datasmith is selectable, Alt + its Repair key toggles Repair auto-cast.",
+  "spot": [2, 44, 25],
+  "arena": {
+    "spawns": [ { "unit": "unit_adm_datasmith_standard_default", "slot": 1, "x": 2, "y": 44 } ]
+  },
+  "profile": { "AutoCastToggleModifier": "Alt", "SelectIdleBuilders": "", "AutoCastByDefault": [] },
+  "steps": [
+    { "do": "waitUntil", "label": "spawned Datasmith exists", "what": "units", "unit": "unit_adm_datasmith", "min": 1, "timeout": 30 },
+    { "do": "select", "unit": "unit_adm_datasmith", "count": 1 },
+    { "do": "dump", "unit": "unit_adm_datasmith", "max": 1 },
+    { "do": "assert", "label": "one Datasmith selected", "what": "selection", "count": 1, "include": [ "unit_adm_datasmith" ] },
+    { "do": "wait", "seconds": 1 },
+    { "do": "pressAbility", "pressAbility": "abi_adm_datasmith_repair", "modifiers": "Alt", "after": 1.0 },
+    { "do": "assert", "label": "Repair auto-cast flipped", "what": "autocast", "ability": "repair", "toggled": true, "timeout": 3 },
+    { "do": "assert", "label": "mod logged the toggle", "what": "log", "contains": "Auto-cast " },
+    { "do": "pressAbility", "pressAbility": "abi_adm_datasmith_repair", "modifiers": "Alt", "after": 1.0 },
+    { "do": "assert", "label": "Repair auto-cast flipped back", "what": "autocast", "ability": "repair", "toggled": true, "timeout": 3 }
+  ]
+}

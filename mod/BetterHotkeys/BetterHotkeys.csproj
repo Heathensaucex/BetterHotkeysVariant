@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BetterHotkeys</AssemblyName>
+    <!-- Keep equal to Plugin.Version (tools/package_release.sh refuses to package if they differ). -->
+    <Version>0.9.10</Version>
+    <Product>Better Hotkeys</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Nothing about the build machine in the shipped dll: the pdb path it records is mapped to a neutral one,
+         and no source-control info (commit, private repo address) goes in the pdb whose checksum it carries. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/BetterHotkeys</PathMap>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/DawnOfWar4/DawnOfWar4</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile-time only: lets the separate test-harness plugin (never shipped) read GameState etc. -->
+    <InternalsVisibleTo Include="BetterHotkeys.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)/BepInEx/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/interop/*.dll" Private="false" />
+  </ItemGroup>
+</Project>

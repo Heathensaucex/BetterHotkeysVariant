@@ -1,0 +1,190 @@
+{
+  "name": "research_plan",
+  "description": "Building research in a building's plan: the HQ's research plan holds three of its research options: Battle Codifier II first (locked: it needs Battle Codifier I), then Battle Codifier I and the Noosphere vision range one. The BuyUpgradePlan key skips the locked one (logged as unavailable, never requested) and starts the other two at the HQ with the game's own research request, in plan order (the second queued behind the first); a second press doesn't request them again. Research costs no resources in this game (time only); prerequisites (Noosphere network level, an earlier research, HQ tier) are what gate it, so the test checks nothing is spent.",
+  "order": 40,
+  "spot": [
+    2,
+    44,
+    25
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_datasmith_standard_default",
+        "slot": 1,
+        "x": 2,
+        "y": 44
+      }
+    ],
+    "income": [
+      {
+        "slot": 1,
+        "gather": false
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "Ctrl+F8",
+    "UpgradePlans": {
+      "bdg_adm_hq_s1": [
+        "res_adm_datasmith_free_2",
+        "res_adm_datasmith_free_1",
+        "res_adm_noovision_range"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Datasmith at the spot",
+      "what": "units",
+      "unit": "unit_adm_datasmith",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "assert",
+      "label": "the HQ offers Battle Codifier II, not started",
+      "what": "research",
+      "research": "res_adm_datasmith_free_2",
+      "state": "notStarted"
+    },
+    {
+      "do": "assert",
+      "label": "Battle Codifier II is locked before Battle Codifier I",
+      "what": "research",
+      "research": "res_adm_datasmith_free_2",
+      "state": "locked"
+    },
+    {
+      "do": "assert",
+      "label": "the HQ offers Battle Codifier I, not started",
+      "what": "research",
+      "research": "res_adm_datasmith_free_1",
+      "state": "notStarted"
+    },
+    {
+      "do": "assert",
+      "label": "the HQ offers the vision range research, not started",
+      "what": "research",
+      "research": "res_adm_noovision_range",
+      "state": "notStarted"
+    },
+    {
+      "do": "setResource",
+      "type": "Requisition",
+      "amount": 50
+    },
+    {
+      "do": "setResource",
+      "type": "Power",
+      "amount": 0
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "select",
+      "unit": "bdg_adm_hq",
+      "count": 1,
+      "type": "Structure",
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 2
+    },
+    {
+      "do": "assert",
+      "label": "the locked research is skipped and logged",
+      "what": "log",
+      "contains": "res_adm_datasmith_free_2 unavailable"
+    },
+    {
+      "do": "assert",
+      "label": "the locked research is never requested",
+      "what": "log",
+      "contains": "requesting res_adm_datasmith_free_2",
+      "absent": true
+    },
+    {
+      "do": "assert",
+      "label": "Battle Codifier II not started",
+      "what": "research",
+      "research": "res_adm_datasmith_free_2",
+      "state": "notStarted"
+    },
+    {
+      "do": "assert",
+      "label": "the mod requested Battle Codifier I at the HQ",
+      "what": "log",
+      "contains": "requesting res_adm_datasmith_free_1 at bdg_adm_hq"
+    },
+    {
+      "do": "assert",
+      "label": "then the vision range research at the HQ",
+      "what": "log",
+      "contains": "requesting res_adm_noovision_range at bdg_adm_hq"
+    },
+    {
+      "do": "assert",
+      "label": "Battle Codifier I is being researched",
+      "what": "research",
+      "research": "res_adm_datasmith_free_1",
+      "state": "started",
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "vision range research queued behind it",
+      "what": "research",
+      "research": "res_adm_noovision_range",
+      "state": "started",
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "the HQ stays selected",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "bdg_adm_hq"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "no requisition spent (free research)",
+      "what": "resource",
+      "type": "Requisition",
+      "equals": 50,
+      "tolerance": 0.01
+    },
+    {
+      "do": "select",
+      "unit": "bdg_adm_hq",
+      "count": 1,
+      "type": "Structure",
+      "anywhere": true
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F8",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "second press: already in progress, not requested twice",
+      "what": "log",
+      "contains": "res_adm_datasmith_free_1 already in progress"
+    },
+    {
+      "do": "assert",
+      "label": "second press: nothing requested",
+      "what": "log",
+      "contains": "0 upgrade(s) requested"
+    }
+  ]
+}

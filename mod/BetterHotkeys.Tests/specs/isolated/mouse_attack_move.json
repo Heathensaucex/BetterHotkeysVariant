@@ -1,0 +1,138 @@
+{
+  "name": "mouse_attack_move",
+  "description": "A game key bound to Mouse4 before the mod is considered (Attack Move): the game action still fires, the card stays game-owned, the editor shows Mouse 4 instead of (none), and the squad attack-moves.",
+  "order": 80,
+  "arena": {
+    "playerFaction": "AdeptusMechanicus",
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 166,
+        "y": 95
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Vanguard spawned",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "nativeGameAction",
+      "label": "the game's Attack Move slot is on Mouse4, as in the Controls menu",
+      "action": "InGameCommands/Order_Slot_2",
+      "keys": "Mouse4"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "the Attack Move button is game-owned with the mouse chord",
+      "what": "card",
+      "contains": [
+        "Order_Slot_2 abi_attack_move chord Mouse 4 blocked False owned True"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the game action has Mouse4 and not its old key",
+      "what": "gameAction",
+      "action": "InGameCommands/Order_Slot_2",
+      "keys": [
+        "Mouse4"
+      ],
+      "absent": [
+        "Q"
+      ]
+    },
+    {
+      "do": "editor",
+      "label": "open the Global tab",
+      "tab": "global"
+    },
+    {
+      "do": "assert",
+      "label": "the Global tab reads the game's Mouse4 binding",
+      "what": "uiText",
+      "contains": [
+        "Attack Move",
+        "Mouse 4"
+      ]
+    },
+    {
+      "do": "assert",
+      "label": "the game hotkey log reports Attack Move on Mouse4",
+      "what": "log",
+      "contains": "Attack Move=Mouse4",
+      "since": "start"
+    },
+    {
+      "do": "editor",
+      "label": "close the editor",
+      "close": true
+    },
+    {
+      "do": "press",
+      "label": "press the game-bound Attack Move key",
+      "keys": "Mouse4",
+      "after": 0.4
+    },
+    {
+      "do": "assert",
+      "label": "the game received its own Attack Move key",
+      "what": "log",
+      "contains": "Game key -> abi_attack_move",
+      "since": "press"
+    },
+    {
+      "do": "assert",
+      "label": "the game entered its attack-move targeting mode",
+      "what": "attackMoveMode",
+      "active": true
+    },
+    {
+      "do": "cursor",
+      "label": "confirm attack-move on the ground, like a player's click",
+      "world": [
+        146,
+        95
+      ],
+      "click": true,
+      "after": 0.5
+    },
+    {
+      "do": "waitUntil",
+      "label": "the squad moved out of its spot on the attack-move order",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "equals": 0,
+      "timeout": 20
+    }
+  ],
+  "spot": [
+    166,
+    95,
+    15
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "name": "stance_keys",
+  "description": "A key per stance (the game only toggles): Hold position, Defensive and Aggressive each set that stance on the selected squad, through the stance panel's own ChangeStance (what its buttons call).",
+  "order": 47,
+  "spot": [
+    152,
+    105,
+    5
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 152,
+        "y": 105
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "StanceAggressive": "Ctrl+F5",
+    "StanceDefensive": "Ctrl+F6",
+    "StanceHold": "Ctrl+F7"
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Vanguard squad at the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F7",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Hold position key",
+      "what": "stance",
+      "equals": "Stationary",
+      "timeout": 3
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F6",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Defensive key",
+      "what": "stance",
+      "equals": "Defensive",
+      "timeout": 3
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F5",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "Aggressive key",
+      "what": "stance",
+      "equals": "Aggressive",
+      "timeout": 3
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+F5",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "pressed again: still Aggressive (sets, doesn't toggle)",
+      "what": "stance",
+      "equals": "Aggressive",
+      "timeout": 1
+    },
+    {
+      "do": "assert",
+      "label": "the mod used the stance panel",
+      "what": "log",
+      "contains": "Stance key: Stationary",
+      "since": "start"
+    },
+    {
+      "do": "assert",
+      "label": "the selection is untouched",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_adm_skivanguard"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "name": "game_key_rebind",
+  "description": "A game hotkey rebound through the mod (GameActionKeys, what the editor's Global tab writes) is the key the game uses. Plain key: Select Control Group 3 moves from 3 to Y, so Ctrl+Y creates group 3, Y selects it and 3 does nothing. Chord: Cycle Selected Units moves from Tab to Alt+Z (a modifier composite replaces the game's keyboard binding).",
+  "order": 45,
+  "spot": [
+    289,
+    -156,
+    30
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 289,
+        "y": -156,
+        "count": 2
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastByDefault": [],
+    "GameActionKeys": {
+      "Gameplay/QuickSelectGroup3": "Y",
+      "Gameplay/CycleMainSelection": "Alt+Z"
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "two Vanguard squads at the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "assert",
+      "label": "group 3 is on Y, not on 3",
+      "what": "gameAction",
+      "action": "Gameplay/QuickSelectGroup3",
+      "keys": [
+        "Y"
+      ],
+      "absent": [
+        "Digit3"
+      ],
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "cycle selection is on Alt+Z, not on Tab",
+      "what": "gameAction",
+      "action": "Gameplay/CycleMainSelection",
+      "keys": [
+        "Alt+Z"
+      ],
+      "absent": [
+        "Tab"
+      ],
+      "timeout": 3
+    },
+    {
+      "do": "assert",
+      "label": "the mod applied both",
+      "what": "log",
+      "contains": "Game action Gameplay/QuickSelectGroup3 -> Y",
+      "since": "start",
+      "timeout": 3
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 2
+    },
+    {
+      "do": "snapshot",
+      "name": "two"
+    },
+    {
+      "do": "press",
+      "keys": "Ctrl+Y",
+      "after": 0.8
+    },
+    {
+      "do": "assert",
+      "label": "Ctrl + the new key creates group 3",
+      "what": "group",
+      "group": 3,
+      "sameAs": "two"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.6
+    },
+    {
+      "do": "press",
+      "keys": "Y",
+      "after": 0.8
+    },
+    {
+      "do": "assert",
+      "label": "the new key selects group 3",
+      "what": "selectionIs",
+      "snapshot": "two"
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.6
+    },
+    {
+      "do": "press",
+      "keys": "Digit3",
+      "after": 0.8
+    },
+    {
+      "do": "assert",
+      "label": "the old key 3 does nothing",
+      "what": "selection",
+      "count": 1,
+      "include": [
+        "unit_adm_skivanguard"
+      ]
+    }
+  ]
+}

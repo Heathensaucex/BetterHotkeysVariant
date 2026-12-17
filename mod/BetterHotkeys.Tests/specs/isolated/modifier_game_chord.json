@@ -1,0 +1,80 @@
+{
+  "name": "modifier_game_chord",
+  "description": "A chord bound to a game action (CycleMainSelection Alt+Q) must not also fire the plain-Q Attack-Move: pressing Alt+Q cycles the main selection and no card action fires.",
+  "order": 72,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 2,
+        "y": 44
+      },
+      {
+        "unit": "unit_ork_gretchin_blasta_default",
+        "slot": 1,
+        "x": 7,
+        "y": 44
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "GameActionKeys": {
+      "Gameplay/CycleMainSelection": "Alt+Q"
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "2 Gretchin spawned",
+      "what": "units",
+      "unit": "unit_ork_gretchin",
+      "min": 2,
+      "timeout": 40
+    },
+    {
+      "do": "select",
+      "unit": "unit_ork_gretchin",
+      "count": 2
+    },
+    {
+      "do": "wait",
+      "seconds": 0.6
+    },
+    {
+      "do": "press",
+      "keys": "Alt+Q",
+      "after": 0.8
+    },
+    {
+      "do": "assert",
+      "label": "Alt+Q cycles the main selection",
+      "what": "selection",
+      "count": 2,
+      "main": "changed"
+    },
+    {
+      "do": "assert",
+      "label": "the plain Q Attack-Move did not also fire",
+      "what": "log",
+      "absent": "Game key -> abi_attack_move",
+      "since": "press"
+    },
+    {
+      "do": "assert",
+      "label": "the guard switched the plain-Q action off while Alt was held",
+      "what": "log",
+      "contains": "Modifier guard:",
+      "since": "press"
+    }
+  ],
+  "spot": [
+    2,
+    44,
+    15
+  ]
+}

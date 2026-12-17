@@ -1,0 +1,87 @@
+{
+  "name": "autocast_right_click",
+  "description": "Auto-cast at spawn turns a Mekboy's Repair on; right-clicking its HUD ability turns it off and the default does not turn it back on.",
+  "order": 76,
+  "arena": {
+    "playerFaction": "Ork",
+    "spawns": [
+      {
+        "unit": "unit_ork_mekboy_standard_default",
+        "slot": 1,
+        "x": -100,
+        "y": 20
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "Units": {
+      "unit_ork_mekboy_standard_default": {
+        "abi_ork_mekboy_repair": {
+          "AutoCastByDefault": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Mekboy spawned",
+      "what": "units",
+      "unit": "unit_ork_mekboy",
+      "min": 1,
+      "timeout": 40
+    },
+    {
+      "do": "assert",
+      "label": "Repair auto-cast ON at spawn",
+      "what": "autocast",
+      "ability": "repair",
+      "unit": "unit_ork_mekboy",
+      "on": true,
+      "timeout": 10
+    },
+    {
+      "do": "select",
+      "unit": "unit_ork_mekboy",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "alternativeExecute",
+      "label": "Right-click the Repair button",
+      "ability": "abi_ork_mekboy_repair",
+      "after": 0.5
+    },
+    {
+      "do": "assert",
+      "label": "Right-click turns auto-cast off",
+      "what": "autocast",
+      "ability": "repair",
+      "timeout": 3,
+      "on": false
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "assert",
+      "label": "The default does not turn it back on",
+      "what": "autocast",
+      "ability": "repair",
+      "timeout": 3,
+      "on": false
+    }
+  ],
+  "spot": [
+    -100,
+    20,
+    15
+  ]
+}

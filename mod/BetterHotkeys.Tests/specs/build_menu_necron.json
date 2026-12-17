@@ -1,0 +1,82 @@
+{
+  "name": "build_menu_necron",
+  "description": "Guard, player Necron: the editor's faction build menu and the HQ's production are the game's, slot by slot (the HQ offers one character: one Character slot).",
+  "order": 2,
+  "profile": {
+    "AutoCastByDefault": []
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 6
+    },
+    {
+      "do": "assert",
+      "label": "the editor's build menu is the game's",
+      "what": "log",
+      "since": "start",
+      "contains": "Editor build menu matches the game's for faction:Necron",
+      "timeout": 10
+    },
+    {
+      "do": "select",
+      "unit": "bdg_nec_hq",
+      "count": 1,
+      "anywhere": true,
+      "type": "Structure"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "assert",
+      "label": "the editor's HQ production is the game's",
+      "what": "log",
+      "since": "start",
+      "contains": "Editor production matches the game's HUD for bdg_nec_hq"
+    },
+    {
+      "do": "assert",
+      "label": "no menu or card differs",
+      "what": "log",
+      "since": "start",
+      "contains": "differs from the game",
+      "absent": true
+    },
+    {
+      "do": "screenshot",
+      "name": "Necron_hud"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_nec_hq_s1",
+      "tab": "units",
+      "label": "one Character slot in production",
+      "contains": [
+        "production: Character["
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "Necron_hq_editor"
+    },
+    {
+      "do": "editor",
+      "unit": "buildmenu:Necron",
+      "tab": "units"
+    },
+    {
+      "do": "screenshot",
+      "name": "Necron_buildmenu_editor"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ],
+  "arena": {
+    "playerFaction": "Necron",
+    "enemyFaction": "AdeptusMechanicus"
+  }
+}

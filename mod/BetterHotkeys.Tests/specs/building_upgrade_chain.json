@@ -1,0 +1,58 @@
+{
+  "name": "building_upgrade_chain",
+  "description": "Tiers of one building upgrade (Sensorium I, II, III) are one place with one key, not planned; upgrades that only share a name (Power Generators) stay separate. A mod key on a default unit card key is a conflict in the Global tab.",
+  "order": 3,
+  "profile": {
+    "AutoCastByDefault": [],
+    "BuyUpgradePlan": "F7",
+    "GenericUnitLayout": {
+      "Order_Slot_0": "F7"
+    }
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_com_requisition_s1~AdeptusMechanicus",
+      "tab": "units",
+      "slot": "opt:upg_adm_listeningpost_upgrade1",
+      "label": "Sensorium I to III: one place, one key",
+      "contains": [
+        "boxes [Sensorium I \u2192 III \u00b7 Requisition Point only] [Upgrade place \u00b7 every building]"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "chain"
+    },
+    {
+      "do": "editor",
+      "unit": "bdg_spm_powernode_edge_s1",
+      "tab": "units",
+      "slot": "opt:upg_spm_powergenerator3",
+      "label": "the third Power Generator keeps its own place",
+      "contains": [
+        "boxes [Power Generator \u00b7 Power Node only] [Upgrade place \u00b7 every building]"
+      ]
+    },
+    {
+      "do": "editor",
+      "tab": "global",
+      "label": "Retreat's default key and Buy upgrade plan clash",
+      "contains": [
+        "global conflicts: F7"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "global"
+    },
+    {
+      "do": "editor",
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "name": "quick_attack_move",
+  "description": "QuickAttackMove: pressing Attack Move with the pointer on the ground confirms at the cursor without a left click, keeping the squad selected and moving it out of its spot.",
+  "order": 70,
+  "spot": [180, 105, 5],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 180,
+        "y": 105
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "QuickAttackMove": true
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "Vanguard spawned",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "snapshot",
+      "name": "vanguard"
+    },
+    {
+      "do": "cursor",
+      "world": [172, 105]
+    },
+    {
+      "do": "cursor",
+      "world": [160, 105],
+      "focus": false
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_attack_move",
+      "after": 0.6
+    },
+    {
+      "do": "assert",
+      "label": "quick-cast confirmed UnitAttackMoveInputMode at the cursor",
+      "what": "log",
+      "contains": "Quick-cast: UnitAttackMoveInputMode opened for abi_attack_move"
+    },
+    {
+      "do": "assert",
+      "label": "Vanguard stayed selected",
+      "what": "selectionIs",
+      "snapshot": "vanguard"
+    },
+    {
+      "do": "waitUntil",
+      "label": "Vanguard moved out of the starting spot without any click",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "equals": 0,
+      "timeout": 15
+    }
+  ]
+}

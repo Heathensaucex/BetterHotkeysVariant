@@ -1,0 +1,114 @@
+{
+  "name": "several_units",
+  "description": "Several units selected, Single: with two Technoarcheologists selected, one press casts the servo-skull with one of them (the mod selects it for the cast and gives the selection back), the next press with the other.",
+  "order": 62,
+  "spot": [
+    166,
+    108,
+    5
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 165,
+        "y": 108
+      },
+      {
+        "unit": "unit_adm_tchnoarchuniq_default",
+        "slot": 1,
+        "x": 168,
+        "y": 108
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": "",
+    "QuickCast": true,
+    "SingleCastRepeatSeconds": 0,
+    "Abilities": {
+      "abi_adm_tchnoarchuniq_infoslaveskull": {
+        "SeveralUnits": "Single"
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "two Technoarcheologists",
+      "what": "units",
+      "unit": "unit_adm_tchnoarchuniq",
+      "min": 2,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_tchnoarchuniq",
+      "count": 2
+    },
+    {
+      "do": "snapshot",
+      "name": "both"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        166,
+        100
+      ]
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "one press: one of them casts",
+      "what": "log",
+      "contains": "Single: abi_adm_tchnoarchuniq_infoslaveskull cast by"
+    },
+    {
+      "do": "assert",
+      "label": "both stay selected",
+      "what": "selectionIs",
+      "snapshot": "both"
+    },
+    {
+      "do": "cursor",
+      "world": [
+        167,
+        101
+      ],
+      "focus": false
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_adm_tchnoarchuniq_infoslaveskull",
+      "after": 1.5
+    },
+    {
+      "do": "assert",
+      "label": "the next press: the other one (the first is on cooldown)",
+      "what": "log",
+      "contains": "2 selected squad(s) have it, 1 can cast now"
+    },
+    {
+      "do": "assert",
+      "label": "two casts in all",
+      "what": "log",
+      "contains": "Single: abi_adm_tchnoarchuniq_infoslaveskull cast by",
+      "count": 2,
+      "since": "start"
+    },
+    {
+      "do": "assert",
+      "label": "both still selected",
+      "what": "selectionIs",
+      "snapshot": "both"
+    }
+  ]
+}

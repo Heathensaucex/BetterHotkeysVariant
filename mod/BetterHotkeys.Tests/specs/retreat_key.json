@@ -1,0 +1,63 @@
+{
+  "name": "retreat_key",
+  "description": "Retreat: the game's own retreat key (F) on a selected squad is left to the game (game-owned), registers, and the squad leaves.",
+  "order": 66,
+  "spot": [
+    147,
+    -213,
+    4
+  ],
+  "arena": {
+    "spawns": [
+      {
+        "unit": "unit_adm_skivanguard_radium_default",
+        "slot": 1,
+        "x": 147,
+        "y": -213
+      }
+    ]
+  },
+  "profile": {
+    "AutoCastToggleModifier": "Alt",
+    "AutoCastByDefault": [],
+    "SelectIdleBuilders": ""
+  },
+  "steps": [
+    {
+      "do": "waitUntil",
+      "label": "a Vanguard squad at the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "min": 1,
+      "timeout": 30
+    },
+    {
+      "do": "select",
+      "unit": "unit_adm_skivanguard",
+      "count": 1
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "pressAbility",
+      "pressAbility": "abi_com_retreat",
+      "after": 1.0
+    },
+    {
+      "do": "assert",
+      "label": "the key went to the game's own retreat",
+      "what": "log",
+      "contains": "Game key -> abi_com_retreat"
+    },
+    {
+      "do": "waitUntil",
+      "label": "the squad left the spot",
+      "what": "units",
+      "unit": "unit_adm_skivanguard",
+      "equals": 0,
+      "timeout": 20
+    }
+  ]
+}

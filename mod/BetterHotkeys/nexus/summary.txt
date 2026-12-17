@@ -1,0 +1,1 @@
+StarCraft II-style hotkeys for Dawn of War IV: one layout for every unit, per-unit and per-ability overrides, an in-game editor, auto-cast, quick-cast, upgrade plans, stance keys and conflict warnings. Unofficial BepInEx mod, not endorsed by the developers; online and ranked use is unsupported. Requires the DoW4 BepInEx pack.
